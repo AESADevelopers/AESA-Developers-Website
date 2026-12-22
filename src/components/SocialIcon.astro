@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'instagram' | 'whatsapp';
+}
+
+const { name } = Astro.props;
+---
+
+<svg class:list={['social-icon', `social-icon-${name}`]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {name === 'instagram' ? (
+    <>
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="17.65" cy="6.55" r="1.15" fill="currentColor" />
+    </>
+  ) : (
+    <>
+      <path d="M20.2 11.7a8.2 8.2 0 0 1-12.15 7.14L3.7 20l1.17-4.25A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+      <path d="M8.1 7.6c-.3-.4-.55-.4-.82-.4h-.7c-.24 0-.6.08-.92.4-.32.33-1.22 1.2-1.22 2.9 0 1.7 1.25 3.36 1.42 3.59.18.23 2.4 3.78 5.92 5.14 2.93 1.14 3.52.92 4.16.86.63-.06 2.04-.83 2.33-1.64.28-.8.28-1.5.2-1.64-.09-.14-.32-.23-.66-.4-.35-.18-2.04-1.01-2.36-1.13-.32-.12-.55-.18-.78.17-.23.34-.89 1.12-1.09 1.35-.2.23-.4.26-.75.08-.34-.17-1.45-.54-2.77-1.71-1.02-.91-1.71-2.05-1.91-2.4-.2-.34-.02-.53.15-.7.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.03-.6-.08-.17-.75-1.82-1.02-2.46Z" fill="currentColor" transform="translate(1.4 0) scale(.88)" />
+    </>
+  )}
+</svg>

@@ -1418,6 +1418,33 @@ body:has(.aesa-home) .site-header-home .header-inner {
   .site-page .page-hero-inner .button span { transition: none; }
 }
 
+/* Branded social and messaging actions */
+.social-icon { display: block; flex: 0 0 auto; width: 18px; height: 18px; }
+.site-page .site-header .nav-social { gap: 9px; }
+.site-page .site-header .nav-social .social-icon-instagram { width: 19px; height: 19px; color: var(--nav-ivory); transition: transform .2s ease; }
+.site-page .site-header .nav-social:hover .social-icon-instagram { transform: translateY(-1px); }
+.site-page .site-header-home .nav-social { display: inline-flex; align-items: center; gap: 9px; color: rgba(244,241,232,.82); font-size: 12px; }
+.site-page .footer-links .social-action { display: inline-flex; align-items: center; gap: 9px; width: 100%; }
+.site-page .footer-links .social-action .social-icon { width: 17px; height: 17px; color: #e1d6ca; }
+.site-page .footer-links .social-action span { margin-left: auto; color: #d2a17d; }
+.site-page .mobile-menu-social { justify-content: flex-start !important; gap: 13px; min-height: 58px !important; font-size: 19px !important; letter-spacing: -.02em !important; }
+.site-page .mobile-menu-social .social-icon { width: 21px; height: 21px; color: var(--nav-ivory); }
+.site-page .mobile-menu-social > span { margin-left: auto; }
+.site-page .whatsapp-button .social-icon { width: 19px; height: 19px; }
+.site-page .whatsapp-text-link { display: inline-flex; align-items: center; gap: 9px; color: white; font-size: 11px; }
+.site-page .whatsapp-text-link .social-icon { width: 19px; height: 19px; }
+.site-page .floating-whatsapp { position: fixed; right: 24px; bottom: 23px; z-index: 24; display: inline-flex; align-items: center; gap: 11px; min-height: 50px; padding: 6px 17px; border: 1px solid #168c4c; border-radius: 999px; color: white; background: #1da85a; font-size: 12px; font-weight: 500; box-shadow: 0 8px 26px rgba(8,38,23,.22); transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.site-page .floating-whatsapp:hover { transform: translateY(-2px); background: #168c4c; box-shadow: 0 11px 30px rgba(8,38,23,.28); }
+.site-page .floating-whatsapp .social-icon { width: 23px; height: 23px; }
+@media (max-width: 700px) {
+  .site-page .site-header-home .nav-social { display: none !important; }
+  .site-page .floating-whatsapp { display: none; }
+  .site-page .mobile-contact-bar { display: grid; }
+  .site-page .mobile-contact-bar a { align-items: center; gap: 8px; font-size: 11px; }
+  .site-page .mobile-contact-bar a:last-child { border-color: #168c4c; background: #168c4c; }
+  .site-page .mobile-contact-bar .social-icon { width: 19px; height: 19px; }
+}
+
 /* Inner-page heroes follow the homepage's full-bleed, lower-left composition. */
 .site-page .page-hero {
   position: relative;
