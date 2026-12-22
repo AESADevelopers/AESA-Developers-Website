@@ -3,7 +3,7 @@ export const company = {
   phone: '+91 72900 60047',
   phoneRaw: '917290060047',
   sitePhone: '+91 72900 60046',
-  email: 'hello@aesadevelopers.com',
+  email: 'helloaesadevelopers@gmail.com',
   address: 'SCO 12A, Opposite The Resort, Sector 75, Faridabad, Haryana 121004',
   instagram: 'https://www.instagram.com/aesa_developers/',
   wa: (message: string) => `https://wa.me/917290060047?text=${encodeURIComponent(message)}`,
@@ -34,7 +34,7 @@ export const legal = {
       ['Enquiry form', 'When you fill the project enquiry form, your browser prepares a WhatsApp message containing the information you entered. You must choose to send the message in WhatsApp. The website does not itself store or email your form entries.'],
       ['Other contact methods', 'If you call, email or WhatsApp AESA Developers, the relevant service provider may handle your communications in line with its own policies. The company may use the contact details you share to respond to your enquiry.'],
       ['Third-party services', 'This website includes links to WhatsApp and Instagram and may display Google Maps and externally loaded web fonts. Those services may process information according to their own policies.'],
-      ['Questions', 'Contact hello@aesadevelopers.com about privacy questions.'],
+      ['Questions', 'Contact helloaesadevelopers@gmail.com about privacy questions.'],
     ],
   },
   terms: {
@@ -43,7 +43,7 @@ export const legal = {
     sections: [
       ['Project discussions', 'Design, construction and property services are subject to a separately agreed scope, availability, pricing and project documentation. No service is confirmed solely through a website enquiry.'],
       ['Concept imagery', 'Illustrative visuals and concept art shown on this website are not claims about completed AESA Developers projects. Actual project photographs and descriptions will be identified separately after approval.'],
-      ['Contact', 'For project questions, please contact hello@aesadevelopers.com.'],
+      ['Contact', 'For project questions, please contact helloaesadevelopers@gmail.com.'],
     ],
   },
 };
