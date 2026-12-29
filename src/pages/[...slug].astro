@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { company, services, legal } from '../data';
 
@@ -10,102 +11,364 @@ export function getStaticPaths() {
 const route = Astro.params.slug || 'home';
 const routeName = route === 'services' || route === 'projects' || route === 'contact' || route === 'about' || route === 'privacy' || route === 'terms' ? route : 'not-found';
 const pages = {
-  about: { title: 'About AESA Developers | Thoughtful spaces. Real-world thinking.', description: 'Meet AESA Developers, a Faridabad design-and-build company focused on functionality, considered design and practical execution.' },
-  services: { title: 'Architecture, Interiors & Construction Services | AESA Developers', description: 'Architecture, interior design, construction, façade, turnkey renovation and property services in Faridabad and Delhi NCR.' },
-  projects: { title: 'Projects | AESA Developers — Faridabad', description: 'Explore AESA Developers work areas and clearly labelled concept studies. Real project photography will be added when approved.' },
-  contact: { title: 'Contact AESA Developers | Sector 75, Faridabad', description: 'Talk with AESA Developers about a home, shop, office, interior or renovation in Faridabad and Delhi NCR.' },
+  about: { title: 'About AESA Developers | Sector 75, Faridabad', description: 'Meet Sujal Goyal and the AESA Developers team in Sector 75, Faridabad. Clear scope, itemised estimates and reliable site execution.' },
+  services: { title: 'Services | AESA Developers — Faridabad', description: 'Construction & Civil Work, Interior Design, Architecture & Planning, Turnkey & Renovation, Facade & Exterior, and Property Solutions in Faridabad.' },
+  projects: { title: 'Projects & Portfolio | AESA Developers — Faridabad', description: 'Real site work, completed projects, ongoing work and design concepts by AESA Developers in Faridabad and Delhi NCR.' },
+  contact: { title: 'Contact AESA Developers | Free Site Visit & Estimate', description: 'Book a free site visit and itemised estimate with AESA Developers in Faridabad and Delhi NCR. Call or WhatsApp 72900 60047.' },
   privacy: { ...legal.privacy }, terms: { ...legal.terms },
 };
 const page = pages[routeName] || { title: 'Page not found | AESA Developers', description: 'AESA Developers — architecture, interiors and construction in Faridabad and Delhi NCR.' };
 const isLegal = routeName === 'privacy' || routeName === 'terms';
+
 const portfolio = [
-  { image: 'facade-journey.webp', title: 'Facade design and execution sequence', category: 'Construction', kind: 'Mixed design and on-site progress sequence', description: 'A public portfolio presentation combining façade visualisation, construction stages and detail photographs.', filters: 'architecture construction site-progress', alt: 'Facade design, work in progress and executed details from AESA’s public portfolio' },
-  { image: 'bathroom-journey.webp', title: 'Bathroom design and progress', category: 'Interiors', kind: 'Design visual and site progress sequence', description: 'A bathroom sequence showing a design direction alongside an unfinished interior and a finished visual.', filters: 'interiors construction site-progress', alt: 'Bathroom design, construction progress and finish sequence' },
-  { image: 'bedroom-progress.webp', title: 'Bedroom interior progress', category: 'Interiors', kind: 'Site photograph and interior visual', description: 'An interior progress photograph paired with a design visual. The presentation does not specify client or project location.', filters: 'interiors construction site-progress', alt: 'Bedroom interior under construction beside a design visual' },
-  { image: 'office-site-progress.webp', title: 'Office interior site progress', category: 'Construction', kind: 'On-site progress photographs', description: 'Photographs of an interior during construction, presented without inferred project name or location.', filters: 'interiors commercial construction site-progress', alt: 'Office interior work in progress' },
-  { image: 'residential-working-plan.webp', title: 'Residential working plan', category: 'Planning', kind: 'Working drawing', description: 'A residential plan drawing from the public AESA portfolio. The drawing is shown as planning material, not as a completed project claim.', filters: 'architecture planning', alt: 'Residential working plan drawing' },
-  { image: 'campus-cafe-study.webp', title: 'Campus café spatial study', category: 'Commercial', kind: 'Academic design study', description: 'A café planning and interior presentation. It is identified as a study and is not presented as a completed AESA project.', filters: 'interiors commercial planning', alt: 'Campus café planning, ventilation, materials and interior study board' },
-  { image: 'taupe-kitchen.webp', title: 'Kitchen and material study', category: 'Interiors', kind: 'Interior design study', description: 'A kitchen visual presented with a plan and material direction as a design study.', filters: 'interiors planning', alt: 'Kitchen visual, layout plan and material board' },
-  { image: 'retail-store-classic.webp', title: 'Retail frontage visualisation', category: 'Commercial', kind: 'Architectural visualisation', description: 'An illustrative retail frontage visual. This image is not a claim of completed AESA work.', filters: 'architecture commercial', alt: 'Illustrative retail storefront visualisation' },
+  {
+    image: 'office-site-progress.webp',
+    title: 'Commercial office interior & site work',
+    status: 'Completed',
+    projectType: 'Commercial Office',
+    location: 'Faridabad',
+    scope: 'Interior fit-out, false ceiling, lighting & site execution',
+    description: 'Completed commercial office interior executed on site with coordinated ceiling, electrical and finishing work.',
+    filters: 'completed interiors commercial construction site-progress',
+    alt: 'Commercial office interior site work in Faridabad',
+  },
+  {
+    image: 'bathroom-journey.webp',
+    title: 'Modern bathroom renovation',
+    status: 'Completed',
+    projectType: 'Residential Interior',
+    location: 'Faridabad',
+    scope: 'Civil dismantling, plumbing, waterproofing, tiling & fittings',
+    description: 'Full bathroom upgrade from bare site work to clean, finished tiling and fixtures.',
+    filters: 'completed interiors construction site-progress',
+    alt: 'Bathroom renovation from site work to finished look',
+  },
+  {
+    image: 'facade-journey.webp',
+    title: 'Residential facade & civil execution',
+    status: 'Ongoing',
+    projectType: 'Residential',
+    location: 'Faridabad',
+    scope: 'Elevation design, civil structure & exterior cladding',
+    description: 'Facade design and on-site construction stages progressing with itemised material checks.',
+    filters: 'ongoing architecture construction site-progress',
+    alt: 'Residential facade design and ongoing construction work',
+  },
+  {
+    image: 'bedroom-progress.webp',
+    title: 'Bedroom interior & wardrobe execution',
+    status: 'Ongoing',
+    projectType: 'Residential Interior',
+    location: 'Faridabad',
+    scope: 'Wardrobe carpentry, false ceiling, electrical & finishing',
+    description: 'On-site bedroom interior work alongside the approved design direction.',
+    filters: 'ongoing interiors construction site-progress',
+    alt: 'Bedroom interior under construction beside design visual',
+  },
+  {
+    image: 'wardrobe-journey.webp',
+    title: 'Custom wardrobe & storage work',
+    status: 'Completed',
+    projectType: 'Residential Interior',
+    location: 'Faridabad',
+    scope: 'Carpentry, laminate finish & hardware installation',
+    description: 'Custom-built bedroom wardrobe from site framing to final laminate and handle finish.',
+    filters: 'completed interiors site-progress',
+    alt: 'Custom wardrobe from site work to finished look',
+  },
+  {
+    image: 'taupe-kitchen.webp',
+    title: 'Modular kitchen & material concept',
+    status: 'Concept',
+    projectType: 'Residential Interior',
+    location: 'Faridabad / Delhi NCR',
+    scope: 'Kitchen layout, material board & 3D visualisation',
+    description: 'Design concept showing kitchen layout, storage planning and warm neutral finishes.',
+    filters: 'concept interiors planning',
+    alt: 'Kitchen concept visual and material board',
+  },
+  {
+    image: 'office-interior-concept.webp',
+    title: 'Studio & office interior concept',
+    status: 'Concept',
+    projectType: 'Commercial Office',
+    location: 'Faridabad / Delhi NCR',
+    scope: 'Space planning, workstation layout & 3D concept',
+    description: 'Concept visual for an open office layout with built-in storage and warm lighting.',
+    filters: 'concept interiors commercial',
+    alt: 'Office interior concept visual',
+  },
+  {
+    image: 'luxury-facade.webp',
+    title: 'Contemporary residence facade concept',
+    status: 'Concept',
+    projectType: 'Residential Exterior',
+    location: 'Faridabad / Delhi NCR',
+    scope: '3D elevation design, stone & timber cladding',
+    description: 'Concept elevation visual showing layered stone, glass and warm timber details.',
+    filters: 'concept architecture',
+    alt: 'Contemporary residential facade concept',
+  },
+  {
+    image: 'retail-store-classic.webp',
+    title: 'Retail storefront concept',
+    status: 'Concept',
+    projectType: 'Commercial Retail',
+    location: 'Faridabad / Delhi NCR',
+    scope: 'Facade design, display windows & exterior lighting',
+    description: 'Concept visual for a retail shopfront with arched display windows.',
+    filters: 'concept architecture commercial',
+    alt: 'Retail storefront concept visual',
+  },
+  {
+    image: 'residential-working-plan.webp',
+    title: 'Residential working floor plan',
+    status: 'Concept',
+    projectType: 'Residential Planning',
+    location: 'Faridabad / Delhi NCR',
+    scope: '2D working drawings & room layout planning',
+    description: 'Working floor plan drawing prepared for site layout and execution.',
+    filters: 'concept architecture planning',
+    alt: 'Residential working plan drawing',
+  },
 ];
 ---
 <Base current={routeName} title={page.title} description={page.description}>
   {routeName === 'about' && <>
-    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>About AESA</span></div><h1>Thoughtful spaces.<br /><em>Real-world thinking.</em></h1><p>A Faridabad team bringing design decisions and site work into the same conversation.</p><a class="button button-copper" href="/contact">Talk with AESA <span>↗</span></a></div><div class="page-hero-visual"><img src="/assets/about-architecture-unsplash.webp" alt="Minimalist concrete residence with deep-set windows and sculptural planes" /><span>Architecture - material and form</span></div></section>
-    <section class="about-story"><div class="wrap about-story-grid"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Our approach</span></div><div><h2 data-reveal>A studio mindset.<br /><em>An execution focus.</em></h2><p data-reveal>AESA Developers is a design-and-build company based in Sector 75, Faridabad. We work across architecture, interiors and construction, keeping the practical needs of a space in view from early planning through work on site.</p><p data-reveal>Design choices are made with use, materials and budget in mind. Scope and deliverables are agreed before work starts.</p></div></div></section>
-    <section class="principles"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>What guides the work</span></div><div class="principle-grid"><article data-reveal><span>01</span><h3>Functionality</h3><p>Start with what the space needs to do, and who will use it.</p></article><article data-reveal><span>02</span><h3>Design</h3><p>Make considered choices about proportion, light, materials and detail.</p></article><article data-reveal><span>03</span><h3>Execution</h3><p>Coordinate drawings, materials and site work with a clear scope.</p></article></div></div></section>
-    <section class="people-section"><div class="wrap people-grid"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>People behind the conversations</span></div><div class="people-list"><article data-reveal><span>Architect</span><h3>Sujal Goyal</h3><a href="tel:+917290060047">+91 72900 60047 ↗</a></article><article data-reveal><span>Site Engineer</span><h3>Vinay Singla</h3><a href="tel:+917290060046">+91 72900 60046 ↗</a></article></div></div></section>
+    <section class="page-hero about-hero">
+      <div class="wrap page-hero-inner">
+        <div class="section-mark"><span class="mark-dot"></span><span>About AESA</span></div>
+        <h1>Designed with care.<br /><em>Built with clarity.</em></h1>
+        <p>Architecture, interiors and construction from one team in Sector 75, Faridabad, planned around your brief, budget and site.</p>
+        <Button href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="about_hero">Talk through your project</Button>
+      </div>
+      <div class="page-hero-visual"><img src="/assets/about-architecture-unsplash.webp" alt="Minimalist concrete residence with deep-set windows" /><span>AESA Developers &middot; Faridabad</span></div>
+    </section>
+    <section class="about-story">
+      <div class="wrap about-story-grid">
+        <div class="about-story-aside">
+          <div class="section-mark" data-reveal><span class="mark-dot"></span><span>Our approach</span></div>
+          <figure class="about-story-visual" data-reveal>
+            <img src="/assets/portfolio/office-cabin-render.webp" alt="Interior concept showing a planned office workspace, shelving and meeting area" width="1262" height="714" loading="lazy" />
+            <figcaption><span>Planning in practice</span><span>Interior concept</span></figcaption>
+          </figure>
+        </div>
+        <div class="about-story-copy">
+          <h2 data-reveal>Good design should make sense <em>on site.</em></h2>
+          <p data-reveal>AESA Developers brings architecture, interiors and construction into one project conversation. Design choices, costs and site conditions stay connected from the first visit.</p>
+          <p data-reveal>Before work begins, we agree on the scope and prepare an itemised estimate. It gives everyone a clear reference as the project moves from planning to execution.</p>
+        </div>
+      </div>
+      <div class="wrap about-practice" aria-label="How AESA works">
+        <article><span>01 &middot; Before work</span><strong>Clear scope</strong><p>Agree on the work and estimate before the site starts.</p></article>
+        <article><span>02 &middot; During work</span><strong>Connected decisions</strong><p>Keep design, materials and site realities in the same conversation.</p></article>
+        <article><span>03 &middot; At handover</span><strong>Finishing checks</strong><p>Review the details against the agreed scope.</p></article>
+      </div>
+    </section>
+    <section class="principles"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>How we work</span></div><div class="principle-grid"><article data-reveal><span>01</span><h3>Clear Scope</h3><p>Itemised estimate and clear work scope agreed before site work begins.</p></article><article data-reveal><span>02</span><h3>One Team</h3><p>Designers and site engineers work together so what is planned is built properly.</p></article><article data-reveal><span>03</span><h3>Quality Control</h3><p>Materials, finishing and brick supply from our own kilns are checked on site.</p></article></div></div></section>
+    <section class="people-section">
+      <div class="wrap people-grid">
+        <div class="people-heading"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Our team</span></div><h2 data-reveal>People who carry the plan onto site.</h2><p data-reveal>Design and site coordination stay connected through the people working on your project.</p></div>
+        <div class="people-list">
+          <article class="person-card-featured" data-reveal>
+            <div class="person-photo is-placeholder"><span class="person-initials" aria-hidden="true">SG</span></div>
+            <div class="person-bio">
+              <span class="person-role">Founder &amp; Designer</span>
+              <h3>Sujal Goyal</h3>
+              <p class="person-quote">Sujal keeps the scope and itemised estimate clear before work begins, then follows through on site.</p>
+              <div class="person-actions"><Button href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="compact" icon="whatsapp" surface="light" data-track="whatsapp" data-track-location="about_sujal">Discuss a project</Button></div>
+            </div>
+          </article>
+          <article class="person-card-secondary" data-reveal>
+            <div class="person-monogram" aria-hidden="true">V</div>
+            <div><span class="person-role">Site Engineer &middot; Site Supervisor &middot; Civil Engineer</span><h3>Vinay</h3><p>Site engineering and supervision, with a focus on carrying the agreed work through on site.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
   </>}
   {routeName === 'services' && <>
-    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Services</span></div><h1>Design, detail,<br /><em>deliver.</em></h1><p>A considered approach for every scale of space.</p><a class="button button-copper" href="/contact">Discuss your brief <span>↗</span></a></div><div class="page-hero-visual"><img src="/assets/portfolio/office-interior-concept.webp" alt="Illustrative office interior concept" /><span>Workspace · concept visual</span></div></section>
-    <section class="services-page"><div class="wrap"><div class="service-intro"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Our expertise</span></div><p data-reveal>Drawings, materials and site work, coordinated. We’ll discuss your brief and agree the scope and deliverables before work starts.</p></div>{services.map((service, index) => <article class="service-detail" id={service.id} data-reveal><span class="service-detail-num">0{index + 1}</span><div class="service-detail-main"><h2>{service.title}</h2><p>{service.description}</p><ul>{service.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div><a class="button button-outline whatsapp-button" href={company.wa(`Hello AESA Developers, I would like to discuss ${service.title}.`)} target="_blank" rel="noopener noreferrer"><SocialIcon name="whatsapp" />Enquire about this service <span>↗</span></a></article>)}</div></section>
-    <section class="service-process"><div class="wrap service-process-inner"><div class="section-mark"><span class="mark-dot"></span><span>Our process</span></div><div><h2>Clear steps.<br /><em>Thoughtful outcomes.</em></h2><p>Every project begins with a conversation about goals, site conditions and priorities. We then work through design, materials, drawings and appropriate execution planning. The exact scope and deliverables are agreed for each engagement.</p></div></div></section>
+    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Services</span></div><h1>Design, detail,<br /><em>deliver.</em></h1><p>One team for construction, interiors, architecture and renovation in Faridabad and Delhi NCR.</p><Button href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="services_hero">WhatsApp for Free Estimate</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/office-interior-concept.webp" alt="Office interior concept" /><span>AESA Developers · Services</span></div></section>
+    <section class="services-page"><div class="wrap"><div class="service-intro"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>What we do</span></div><p data-reveal>We share an itemised estimate and clear scope before work starts. Choose the service you need or talk to us for complete end-to-end work.</p></div><nav class="service-jump-links" aria-label="Explore services">{services.map((service, index) => <a href={`#${service.id}`}><span>0{index + 1}</span>{service.title}<span aria-hidden="true">↘</span></a>)}</nav>{services.map((service, index) => <article class="service-detail" id={service.id} data-reveal><span class="service-detail-num">0{index + 1}</span><div class="service-detail-main"><h2>{service.title}</h2><p>{service.description}</p><ul>{service.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div><div class="service-card-action service-detail-action"><a class="service-wa-btn" href={company.wa(`Hi AESA, I would like a free estimate for ${service.title}. My plot size is: `)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location={`services_page_${service.id}`}><span class="service-wa-fill" aria-hidden="true"></span><span class="service-wa-left"><SocialIcon name="whatsapp" /><span class="cta-label-full">Get Free Estimate on WhatsApp</span><span class="cta-label-short">Get Free Estimate</span></span><svg class="service-wa-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><p class="service-wa-helper">Share your plot size and requirement</p></div></article>)}</div></section>
+    <section class="service-process"><div class="wrap service-process-inner"><div class="section-mark"><span class="mark-dot"></span><span>Our process</span></div><div><h2>Clear steps.<br /><em>No surprises.</em></h2><p>Every project starts with a free site visit and a discussion about your requirements. Then we prepare a clear scope and itemised estimate before construction or interior work begins.</p></div></div></section>
   </>}
   {routeName === 'projects' && <>
-    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Portfolio</span></div><h1>Spaces imagined.<br /><em>Spaces being made.</em></h1><p>Architecture in many forms. Work is described only when its status and details are confirmed.</p><a class="button button-copper" href="/contact">Start a project <span>↗</span></a></div><div class="page-hero-visual"><img src="/assets/portfolio/luxury-facade.webp" alt="Residential facade concept featuring pale stone, glass and warm timber" /><span>Residential - concept visual</span></div></section>
-    <section class="project-areas"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Selected work & visual studies</span></div><h2 class="section-title">Ideas take shape<br /><em>through detail.</em></h2><p class="portfolio-intro">Explore architectural visualisations, interior concepts, planning studies and on-site progress. Each image is classified by what it shows.</p><div class="project-filters" role="group" aria-label="Filter portfolio images">{[['all','All'],['architecture','Architecture'],['interiors','Interiors'],['commercial','Commercial'],['construction','Construction'],['planning','Planning'],['site-progress','Site progress']].map(([key,label],index)=><button type="button" class:list={{'is-active':index===0}} aria-pressed={index===0?'true':'false'} data-filter={key}>{label}</button>)}</div><div class="portfolio-gallery">{portfolio.map((item,index)=><article class="portfolio-item" data-portfolio-item data-categories={item.filters}><button type="button" class="portfolio-open" data-portfolio-open data-index={index} aria-label={`View ${item.title}`}><img src={`/assets/portfolio/${item.image}`} alt={item.alt} loading="lazy" /><span>{item.kind}</span><b aria-hidden="true">↗</b></button><div class="portfolio-caption"><small>{item.category} / {item.kind}</small><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div><dialog class="portfolio-dialog" data-lenis-prevent aria-label="Portfolio image detail"><button class="dialog-close" type="button" aria-label="Close image detail">Close ×</button><button class="dialog-prev" type="button" aria-label="Previous image">←</button><figure><img class="dialog-image" alt="" /><figcaption><small class="dialog-category"></small><h2 class="dialog-title"></h2><p class="dialog-description"></p><span class="dialog-classification"></span></figcaption></figure><button class="dialog-next" type="button" aria-label="Next image">→</button></dialog></div></section>
-    <section class="concept-section"><div class="wrap concept-inner"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Concept studies</span></div><div data-reveal><span class="concept-tag">Illustrative · Not completed AESA projects</span><h2>Ideas can help<br /><em>set a direction.</em></h2><p>These are design visuals, separate from site progress images. They are not presented as completed AESA Developers projects.</p><div class="concept-visuals"><figure><img loading="lazy" src="/assets/portfolio/office-interior-concept.webp" alt="Illustrative office interior concept" /><figcaption><span>01</span><b>Office interior concept</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/retail-store-minimal.webp" alt="Illustrative retail store concept render" /><figcaption><span>02</span><b>Retail concept</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/luxury-facade.webp" alt="Illustrative residential façade visual" /><figcaption><span>03</span><b>Façade concept</b></figcaption></figure></div></div></div></section>
+    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Portfolio</span></div><h1>Real site work.<br /><em>Design concepts.</em></h1><p>Completed and ongoing site work is shown first, followed by concept visuals. Every card shows status, project type, location and scope.</p><Button href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="projects_hero">WhatsApp for Free Estimate</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/office-site-progress.webp" alt="Real site work by AESA Developers" /><span>Completed &amp; ongoing work</span></div></section>
+    <section class="project-areas"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Selected work &amp; concepts</span></div><h2 class="section-title">Site work first,<br /><em>concepts below.</em></h2><p class="portfolio-intro">Browse completed work, projects in progress and design studies. Every entry is labelled by status so you can see what has been built and what is a concept.</p><div class="project-status-summary" aria-label="Portfolio overview"><div><strong>{portfolio.filter((item) => item.status === 'Completed').length}</strong><span>Completed</span></div><div><strong>{portfolio.filter((item) => item.status === 'Ongoing').length}</strong><span>In progress</span></div><div><strong>{portfolio.filter((item) => item.status === 'Concept').length}</strong><span>Design concepts</span></div></div><div class="project-filter-heading"><span>Explore by status or type</span><p class="portfolio-result-count" aria-live="polite">Showing {portfolio.length} items</p></div><div class="project-filters glass" role="group" aria-label="Filter portfolio images"><span class="filter-pill" aria-hidden="true"></span>{[['all','All'],['completed','Completed'],['ongoing','Ongoing'],['concept','Concept'],['interiors','Interiors'],['architecture','Architecture'],['commercial','Commercial']].map(([key,label],index)=><button type="button" class:list={{'is-active':index===0}} aria-pressed={index===0?'true':'false'} data-filter={key}>{label}</button>)}</div><div class="portfolio-gallery">{portfolio.map((item,index)=><article class="portfolio-item" data-portfolio-item data-categories={item.filters}><button type="button" class="portfolio-open" data-portfolio-open data-index={index} aria-label={`View ${item.title}`}><img src={`/assets/portfolio/${item.image}`} alt={item.alt} loading="lazy" /><span class:list={['status-badge glass', `status-${item.status.toLowerCase()}`]}>{item.status}</span><b aria-hidden="true">↗</b></button><div class="portfolio-caption"><small>{item.projectType} · {item.location}</small><h3>{item.title}</h3><p class="portfolio-scope"><strong>Scope:</strong> {item.scope}</p><p>{item.description}</p></div></article>)}</div><dialog class="portfolio-dialog" data-lenis-prevent aria-label="Portfolio image detail"><button class="dialog-close glass" type="button" aria-label="Close image detail">×</button><button class="dialog-prev glass" type="button" aria-label="Previous image">←</button><figure><img class="dialog-image" alt="" /><figcaption><small class="dialog-category"></small><h2 class="dialog-title"></h2><p class="dialog-description"></p><span class="dialog-classification"></span></figcaption></figure><button class="dialog-next glass" type="button" aria-label="Next image">→</button></dialog></div></section>
+    <section class="concept-section"><div class="wrap concept-inner"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Concept visuals</span></div><div data-reveal><span class="concept-tag">Concept · Visualisation &amp; Planning</span><h2>Ideas to help<br /><em>plan your space.</em></h2><p>These are design concept visuals shown separately from completed and ongoing site work.</p><div class="concept-visuals"><figure><img loading="lazy" src="/assets/portfolio/office-interior-concept.webp" alt="Office interior concept" /><figcaption><span>Concept</span><b>Commercial Office · Faridabad · Space planning &amp; 3D</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/retail-store-minimal.webp" alt="Retail store concept" /><figcaption><span>Concept</span><b>Commercial Retail · Faridabad · Storefront design</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/luxury-facade.webp" alt="Residential facade concept" /><figcaption><span>Concept</span><b>Residential · Faridabad · Exterior elevation</b></figcaption></figure></div></div></div></section>
   </>}
   {routeName === 'contact' && <>
-    <section class="page-hero contact-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Contact</span></div><h1>Good ideas start<br /><em>with a conversation.</em></h1><p>Tell us what you’re planning. We’ll take it from there.</p><a class="button button-copper whatsapp-button" href={company.wa('Hello AESA Developers, I would like to discuss a project.')} target="_blank" rel="noopener noreferrer"><SocialIcon name="whatsapp" />Message AESA <span>↗</span></a></div><div class="page-hero-visual"><img src="/assets/portfolio/retail-store-classic.webp" alt="Illustrative commercial storefront concept" /><span>Commercial · concept visual</span></div></section>
-    <section class="contact-page"><div class="wrap contact-layout"><div class="contact-info" data-reveal><span class="eyebrow">Talk with AESA</span><h2>Let’s discuss<br />your next project.</h2><p>Open daily, 10 am to 8 pm.</p><div class="contact-person"><span>Design and project enquiries</span><a href="tel:+917290060047">Sujal Goyal · +91 72900 60047</a></div><div class="contact-person"><span>Project and site coordination</span><a href="tel:+917290060046">Vinay Singla · +91 72900 60046</a></div><a class="contact-email" href="mailto:helloaesadevelopers@gmail.com">helloaesadevelopers@gmail.com ↗</a><div class="map-note"><span>Visit AESA</span><p>SCO 12A, Opposite The Resort<br />Sector 75, Faridabad<br />Haryana 121004</p><small>Confirm the map pin before travelling.</small></div></div>
-    <div class="form-panel" data-reveal><span class="eyebrow">Project enquiry</span><h2>Tell us about<br />your space.</h2><p class="form-intro">Your details prepare a WhatsApp message. You’ll review it and press Send in WhatsApp.</p><form id="project-form" novalidate>
-      <div class="form-grid"><label>Full name <input name="name" autocomplete="name" required aria-describedby="name-help" /><small id="name-help">Required to address your enquiry.</small></label><label>Phone number <input name="phone" autocomplete="tel" inputmode="tel" minlength="10" required aria-describedby="phone-help" /><small id="phone-help">Required so AESA can respond.</small></label><label>Email <input name="email" type="email" autocomplete="email" /></label><label>Project location <input name="location" placeholder="Faridabad, Delhi NCR…" /></label><label>Project type <select name="service"><option value="">Choose if known</option><option>Architecture</option><option>Interior Design</option><option>Construction</option><option>Renovation</option><option>Turnkey</option><option>Façade</option><option>Property</option><option>Other</option></select></label><label>Approximate project size (optional) <input name="area" placeholder="e.g. 1500 sq ft" /></label><label>Budget range (optional) <select name="budget"><option value="">Prefer not to say</option><option>Under ₹5 lakh</option><option>₹5–15 lakh</option><option>₹15–30 lakh</option><option>₹30–60 lakh</option><option>₹60 lakh – ₹1 crore</option><option>Above ₹1 crore</option><option>Need guidance</option></select></label><label class="form-message">Brief description (optional) <textarea name="message" rows="4"></textarea></label></div>
-      <label class="consent"><input type="checkbox" name="consent" required /><span>I agree to share these details with AESA Developers to respond to my enquiry.</span></label><p class="form-error" id="form-error" role="alert" aria-live="polite"></p><button class="button button-copper whatsapp-button" type="submit"><SocialIcon name="whatsapp" />Prepare WhatsApp message <span>↗</span></button><div class="form-fallback" id="form-fallback" hidden><p>Continue by opening the prepared message in WhatsApp:</p><a id="whatsapp-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp and press Send ↗</a><button id="copy-message" type="button" class="text-link">Copy message</button><span id="copy-status" aria-live="polite"></span></div>
+    <section class="page-hero contact-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Contact</span></div><h1>Book a free<br /><em>site visit.</em></h1><p>Send your project type, location and size on WhatsApp, or call us on {company.phoneDisplay}.</p><Button href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="contact_hero">WhatsApp for Free Estimate</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/retail-store-classic.webp" alt="Commercial storefront concept" /><span>AESA Developers · Sector 75, Faridabad</span></div></section>
+    <section class="contact-page"><div class="wrap contact-layout"><div class="contact-info" data-reveal><span class="eyebrow">Talk with AESA</span><h2>Let’s discuss<br />your project.</h2><p>Open daily, 10 am to 8 pm.</p><div class="contact-person"><span>Founder &amp; Designer</span><a href="tel:+917290060047" data-track="call" data-track-location="contact_info">Sujal Goyal · +91 72900 60047</a></div><div class="contact-person"><span>Site Engineer / Site Supervisor, Civil Engineer</span><a href="tel:+917290060047" data-track="call" data-track-location="contact_info">Vinay · +91 72900 60047</a></div><a class="contact-email" href="mailto:helloaesadevelopers@gmail.com">helloaesadevelopers@gmail.com ↗</a><div class="map-note"><span>Visit AESA</span><p>SCO 12A, Opposite The Resort<br />Sector 75, Faridabad<br />Haryana 121004</p><small>Faridabad &amp; Delhi NCR</small></div></div>
+    <div class="form-panel glass" data-reveal><span class="eyebrow">Free site visit &amp; estimate</span><h2>Tell us about<br />your space.</h2><p class="form-intro">Fill in your details below to prepare a WhatsApp message for your free site visit and itemised estimate.</p><form id="project-form" novalidate>
+      <div class="form-grid"><label>Full name <input name="name" autocomplete="name" required aria-describedby="name-help" /><small id="name-help">Required so we know who to address.</small></label><label>Phone number <input name="phone" autocomplete="tel" inputmode="tel" minlength="10" required aria-describedby="phone-help" /><small id="phone-help">Required so AESA can call or WhatsApp you.</small></label><label>Email (optional) <input name="email" type="email" autocomplete="email" /></label><label>Project location <input name="location" placeholder="Sector 75, Faridabad / Delhi NCR…" /></label><label>Project type <select name="service"><option value="">Choose project type</option><option>Construction &amp; Civil Work</option><option>Interior Design</option><option>Architecture &amp; Planning</option><option>Turnkey &amp; Renovation</option><option>Facade &amp; Exterior</option><option>Property Solutions</option><option>Other</option></select></label><label>Approximate size (optional) <input name="area" placeholder="e.g. 1500 sq ft / 250 sq yd" /></label><label>Budget range (optional) <select name="budget"><option value="">Prefer not to say</option><option>Under ₹5 lakh</option><option>₹5–15 lakh</option><option>₹15–30 lakh</option><option>₹30–60 lakh</option><option>₹60 lakh – ₹1 crore</option><option>Above ₹1 crore</option><option>Need guidance</option></select></label><label class="form-message">Brief description (optional) <textarea name="message" rows="4"></textarea></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required /><span>I agree to share these details with AESA Developers to respond to my enquiry.</span></label><p class="form-error" id="form-error" role="alert" aria-live="polite"></p><Button type="submit" variant="primary" size="standard" icon="whatsapp" surface="light">WhatsApp for Free Estimate</Button><div class="form-fallback" id="form-fallback" hidden><p>Continue by opening the prepared message in WhatsApp:</p><a id="whatsapp-link" class="aesa-btn aesa-btn--ghost aesa-btn--standard aesa-btn--light" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location="contact_form">Open WhatsApp and press Send ↗</a><button id="copy-message" type="button" class="aesa-btn aesa-btn--ghost aesa-btn--compact aesa-btn--light">Copy message</button><span id="copy-status" aria-live="polite"></span></div>
     </form></div></div></section>
   </>}
   {isLegal && <section class="legal-page"><div class="wrap legal-wrap"><div class="section-mark"><span class="mark-dot"></span><span>AESA Developers</span></div><h1>{page.heading}</h1><p class="legal-draft">{page.intro}</p>{page.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}</div></section>}
-  {routeName === 'not-found' && <section class="legal-page"><div class="wrap legal-wrap"><div class="section-mark"><span class="mark-dot"></span><span>Not found</span></div><h1>That page isn’t here.</h1><p>Return to the homepage or talk with AESA about your project.</p><a class="button button-copper" href="/">Go to home <span>↗</span></a></div></section>}
+  {routeName === 'not-found' && <section class="legal-page"><div class="wrap legal-wrap"><div class="section-mark"><span class="mark-dot"></span><span>Not found</span></div><h1>That page isn’t here.</h1><p>Return to the homepage or talk with AESA about your project.</p><Button href="/" variant="primary" size="standard" surface="light">Go to home</Button></div></section>}
 </Base>
 
 {routeName === 'contact' && <script>
-  const form = document.querySelector<HTMLFormElement>('#project-form');
+  const initContactForm = () => {
+    const form = document.querySelector<HTMLFormElement>('#project-form');
+    if (!form || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const error = document.querySelector<HTMLElement>('#form-error');
   const fallback = document.querySelector<HTMLElement>('#form-fallback');
   const link = document.querySelector<HTMLAnchorElement>('#whatsapp-link');
   const copy = document.querySelector<HTMLButtonElement>('#copy-message');
   const status = document.querySelector<HTMLElement>('#copy-status');
   let preparedMessage = '';
+
+  const validateField = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    const valid = field.checkValidity();
+    field.classList.toggle('is-invalid', !valid);
+    field.setAttribute('aria-invalid', String(!valid));
+    return valid;
+  };
+  form?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((field) => {
+    field.addEventListener('blur', () => validateField(field));
+    field.addEventListener('input', () => {
+      if (field.classList.contains('is-invalid')) validateField(field);
+    });
+  });
+
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) { error!.textContent = 'Please check the required fields and try again.'; return; }
+    const fieldsToCheck = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')];
+    const allValid = fieldsToCheck.every(validateField) && form.reportValidity();
+    if (!allValid) {
+      error!.classList.remove('is-success');
+      error!.textContent = 'Please check the highlighted required fields and try again.';
+      fallback!.hidden = true;
+      return;
+    }
+
+    submitBtn?.classList.add('is-loading');
+    submitBtn?.setAttribute('disabled', 'true');
     const data = new FormData(form);
-    const fields = [['Name', data.get('name')], ['Phone', data.get('phone')], ['Email', data.get('email')], ['Location', data.get('location')], ['Service', data.get('service')], ['Area', data.get('area')], ['Budget', data.get('budget')], ['Project details', data.get('message')]] as const;
-    preparedMessage = `Hello AESA Developers, I have a project enquiry.\n\n${fields.filter(([, value]) => String(value || '').trim()).map(([label, value]) => `${label}: ${String(value).trim()}`).join('\n')}`;
-    link!.href = `https://wa.me/917290060047?text=${encodeURIComponent(preparedMessage)}`;
-    fallback!.hidden = false; error!.textContent = 'Your message is ready. Open WhatsApp and press Send to contact AESA.';
+    const fields = [['Name', data.get('name')], ['Phone', data.get('phone')], ['Email', data.get('email')], ['Location', data.get('location')], ['Project type', data.get('service')], ['Size', data.get('area')], ['Budget', data.get('budget')], ['Details', data.get('message')]] as const;
+    preparedMessage = `Hi AESA Developers, I want a free site visit and estimate.\n\n${fields.filter(([, value]) => String(value || '').trim()).map(([label, value]) => `${label}: ${String(value).trim()}`).join('\n')}`;
+
+    window.setTimeout(() => {
+      submitBtn?.classList.remove('is-loading');
+      submitBtn?.removeAttribute('disabled');
+      link!.href = `https://wa.me/917290060047?text=${encodeURIComponent(preparedMessage)}`;
+      fallback!.hidden = false;
+      error!.classList.add('is-success');
+      error!.textContent = 'Message prepared. Click "Open WhatsApp and press Send" below to finish.';
+    }, 180);
   });
-  copy?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(preparedMessage); status!.textContent = 'Message copied.'; }
-    catch { status!.textContent = 'Copy is unavailable. Select and copy the message from WhatsApp.'; }
-  });
+    copy?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(preparedMessage); status!.textContent = 'Message copied.'; }
+      catch { status!.textContent = 'Copy is unavailable. Select and copy the message from WhatsApp.'; }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('astro:page-load', initContactForm, { once: true });
+  else initContactForm();
 </script>}
 
 {routeName === 'projects' && <script define:vars={{ portfolio }}>
-  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const areas = document.querySelectorAll<HTMLElement>('[data-portfolio-item]');
+  const initProjectsPage = () => {
+    const filterGroup = document.querySelector('.project-filters');
+    if (!filterGroup || filterGroup.dataset.bound === '1') return;
+    filterGroup.dataset.bound = '1';
+    const filterPill = filterGroup.querySelector('.filter-pill');
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const areas = [...document.querySelectorAll('[data-portfolio-item]')];
+  const resultCount = document.querySelector('.portfolio-result-count');
+
+  const moveFilterPill = (activeBtn) => {
+    if (!filterGroup || !filterPill) return;
+    const btn = activeBtn || filters.find((b) => b.classList.contains('is-active')) || filters[0];
+    if (!btn) return;
+    filterPill.style.width = `${btn.offsetWidth}px`;
+    filterPill.style.height = `${btn.offsetHeight}px`;
+    filterPill.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
+    filterPill.style.opacity = '1';
+  };
+  moveFilterPill();
+  const handleFilterResize = () => moveFilterPill();
+  window.addEventListener('resize', handleFilterResize);
+  window.dispatchEvent(new CustomEvent('aesa:register-page-cleanup', {
+    detail: () => window.removeEventListener('resize', handleFilterResize),
+  }));
+
   filters.forEach((button) => button.addEventListener('click', () => {
     filters.forEach((item) => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
+    moveFilterPill(button);
     const selected = button.dataset.filter;
-    areas.forEach((area) => { area.hidden = selected !== 'all' && !area.dataset.categories?.split(' ').includes(selected || ''); });
+    areas.forEach((area, i) => {
+      const show = selected === 'all' || Boolean(area.dataset.categories?.split(' ').includes(selected || ''));
+      area.hidden = !show;
+      if (show) {
+        area.classList.remove('is-entering');
+        void area.offsetWidth;
+        area.style.setProperty('--stagger', String(i % 6));
+        area.classList.add('is-entering');
+      }
+    });
+    const visibleCount = areas.filter((area) => !area.hidden).length;
+    if (resultCount) resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}`;
   }));
-  const dialog = document.querySelector<HTMLDialogElement>('.portfolio-dialog');
-  const dialogImage = dialog?.querySelector<HTMLImageElement>('.dialog-image');
+
+  const dialog = document.querySelector('.portfolio-dialog');
+  const dialogImage = dialog?.querySelector('.dialog-image');
   let activeIndex = 0;
-  const showProject = (index: number) => {
+  let lastTrigger = null;
+  let touchStartX = 0;
+
+  const showProject = (index) => {
     if (!dialog || !dialogImage) return;
     activeIndex = (index + portfolio.length) % portfolio.length;
     const project = portfolio[activeIndex];
     dialogImage.src = `/assets/portfolio/${project.image}`;
     dialogImage.alt = project.alt;
-    dialog.querySelector('.dialog-title')!.textContent = project.title;
-    dialog.querySelector('.dialog-description')!.textContent = project.description;
-    dialog.querySelector('.dialog-category')!.textContent = project.category;
-    dialog.querySelector('.dialog-classification')!.textContent = project.kind;
+    dialog.querySelector('.dialog-title').textContent = project.title;
+    dialog.querySelector('.dialog-description').textContent = `${project.description} Scope: ${project.scope}.`;
+    dialog.querySelector('.dialog-category').textContent = `${project.projectType} · ${project.location}`;
+    dialog.querySelector('.dialog-classification').textContent = project.status;
   };
-  document.querySelectorAll<HTMLButtonElement>('[data-portfolio-open]').forEach((button) => button.addEventListener('click', () => { showProject(Number(button.dataset.index)); dialog?.showModal(); }));
+
+  document.querySelectorAll('[data-portfolio-open]').forEach((button) => button.addEventListener('click', () => {
+    lastTrigger = button;
+    showProject(Number(button.dataset.index));
+    window.dispatchEvent(new CustomEvent('aesa:lenis-stop'));
+    dialog?.showModal();
+    dialog?.querySelector('.dialog-close')?.focus();
+  }));
+
+  dialog?.addEventListener('close', () => {
+    window.dispatchEvent(new CustomEvent('aesa:lenis-start'));
+    lastTrigger?.focus({ preventScroll: true });
+    lastTrigger = null;
+  });
   dialog?.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
   dialog?.querySelector('.dialog-prev')?.addEventListener('click', () => showProject(activeIndex - 1));
   dialog?.querySelector('.dialog-next')?.addEventListener('click', () => showProject(activeIndex + 1));
   dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+  // Keyboard navigation (ArrowLeft / ArrowRight) and focus trap inside lightbox
+  dialog?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showProject(activeIndex - 1); return; }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showProject(activeIndex + 1); return; }
+    if (event.key === 'Tab') {
+      const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1)?.focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0]?.focus(); }
+    }
+  });
+
+  // Touch swipe inside lightbox
+  dialog?.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0]?.clientX || 0; }, { passive: true });
+  dialog?.addEventListener('touchend', (event) => {
+    const dx = (event.changedTouches[0]?.clientX || 0) - touchStartX;
+    if (Math.abs(dx) >= 45) showProject(activeIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('astro:page-load', initProjectsPage, { once: true });
+  else initProjectsPage();
 </script>}

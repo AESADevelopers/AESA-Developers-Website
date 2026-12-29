@@ -1,0 +1,96 @@
+---
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'hero' | 'standard' | 'compact';
+  icon?: 'whatsapp' | 'phone' | 'instagram' | 'none';
+  arrow?: boolean;
+  magnetic?: boolean;
+  surface?: 'dark' | 'light';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  target?: string;
+  rel?: string;
+  id?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'standard',
+  icon = 'none',
+  arrow = variant !== 'ghost',
+  magnetic = false,
+  surface = 'dark',
+  type = 'button',
+  disabled = false,
+  target,
+  rel,
+  id,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  'aesa-btn',
+  `aesa-btn--${variant}`,
+  `aesa-btn--${size}`,
+  `aesa-btn--${surface}`,
+  className,
+];
+---
+
+{href ? (
+  <a
+    href={disabled ? undefined : href}
+    id={id}
+    class:list={classes}
+    target={target}
+    rel={rel}
+    data-magnetic={magnetic ? 'true' : undefined}
+    aria-disabled={disabled ? 'true' : undefined}
+    tabindex={disabled ? -1 : undefined}
+    {...rest}
+  >
+    <span class="aesa-btn-fill" aria-hidden="true"></span>
+    <span class="aesa-btn-sweep" aria-hidden="true"></span>
+    <span class="aesa-btn-content">
+      {icon !== 'none' && <SocialIcon name={icon} />}
+      <span class="aesa-btn-label"><slot /></span>
+    </span>
+    {arrow && (
+      <span class="aesa-btn-circle" aria-hidden="true">
+        <svg class="aesa-arrow aesa-arrow-out" viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="aesa-arrow aesa-arrow-in" viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span class="aesa-spinner" aria-hidden="true"></span>
+      </span>
+    )}
+  </a>
+) : (
+  <button
+    type={type}
+    id={id}
+    class:list={classes}
+    disabled={disabled}
+    data-magnetic={magnetic ? 'true' : undefined}
+    {...rest}
+  >
+    <span class="aesa-btn-fill" aria-hidden="true"></span>
+    <span class="aesa-btn-sweep" aria-hidden="true"></span>
+    <span class="aesa-btn-content">
+      {icon !== 'none' && <SocialIcon name={icon} />}
+      <span class="aesa-btn-label"><slot /></span>
+    </span>
+    {arrow && (
+      <span class="aesa-btn-circle" aria-hidden="true">
+        <svg class="aesa-arrow aesa-arrow-out" viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="aesa-arrow aesa-arrow-in" viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span class="aesa-spinner" aria-hidden="true"></span>
+      </span>
+    )}
+  </button>
+)}

@@ -1,21 +1,22 @@
 export const company = {
   name: 'AESA Developers',
   phone: '+91 72900 60047',
+  phoneDisplay: '72900 60047',
   phoneRaw: '917290060047',
-  sitePhone: '+91 72900 60046',
   email: 'helloaesadevelopers@gmail.com',
   address: 'SCO 12A, Opposite The Resort, Sector 75, Faridabad, Haryana 121004',
   instagram: 'https://www.instagram.com/aesa_developers/',
+  estimateMessage: 'Hi AESA Developers, I want a free site visit and estimate. Project type: | Location: | Size:',
   wa: (message: string) => `https://wa.me/917290060047?text=${encodeURIComponent(message)}`,
 };
 
 export const services = [
-  { id: 'architecture-planning', title: 'Architecture & Planning', short: 'Plans that begin with how you will use the space.', description: 'Purposeful environments begin with intelligent layouts, site understanding and thoughtful design.', bullets: ['Residential and commercial planning', 'Concept development and floor plans', 'Space optimisation and elevations', '3D architectural visualisation'] },
-  { id: 'interior-design', title: 'Interior Design', short: 'Interiors shaped around comfort, use and material.', description: 'Spaces that balance comfort, functionality, material character and a distinct visual identity.', bullets: ['Residential interiors', 'Retail and office interiors', 'Lighting and material concepts', 'Furniture and wardrobe planning'] },
-  { id: 'construction-civil-execution', title: 'Construction & Civil Execution', short: 'Coordinated site work with scope agreed up front.', description: 'Coordinating the journey from approved drawings to site progress and finishing details.', bullets: ['Residential and commercial civil works', 'RCC and structural work coordination', 'Site supervision and logistics', 'Construction material planning'] },
-  { id: 'turnkey-renovation', title: 'Turnkey & Renovation', short: 'A considered plan for upgrades and fit-outs.', description: 'Integrated solutions for transformations, interiors and coordinated execution.', bullets: ['Design-to-execution coordination', 'Commercial fit-outs', 'Renovation and refurbishment', 'Material procurement support'] },
-  { id: 'facade-exterior', title: 'Façade & Exterior', short: 'Exterior choices grounded in volume and proportion.', description: 'A considered exterior identity through volume, proportion, cladding and details.', bullets: ['Modern elevation design', 'HPL and material concepts', 'Glass, balcony and railing designs', 'Exterior lighting concepts'] },
-  { id: 'property-solutions', title: 'Property Solutions', short: 'Property enquiries and development possibilities.', description: 'A connected approach to property needs and development possibilities.', bullets: ['Residential property enquiries', 'Commercial property enquiries', 'Sale and purchase assistance', 'Development opportunities'] },
+  { id: 'construction-civil-work', title: 'Construction & Civil Work', short: 'Site work and construction with clear scope before work starts.', description: 'From approved drawings to site work and finishing, handled by one coordinated team.', bullets: ['Residential and commercial civil work', 'RCC and structural work', 'Regular site supervision', 'Material and brick supply planning'] },
+  { id: 'interior-design', title: 'Interior Design', short: 'Comfortable, practical interiors planned for daily use.', description: 'Interiors that balance comfort, daily use, materials and clean finishing.', bullets: ['Home and apartment interiors', 'Shop and office interiors', 'Lighting and material selection', 'Furniture, kitchen and wardrobe work'] },
+  { id: 'architecture-planning', title: 'Architecture & Planning', short: 'Clear layouts and plans built around how you use the space.', description: 'Smart floor plans, site planning and 3D views before construction begins.', bullets: ['Residential and commercial planning', 'Concept layouts and floor plans', 'Space planning and elevations', '3D architectural views'] },
+  { id: 'turnkey-renovation', title: 'Turnkey & Renovation', short: 'One team for complete upgrades, fit-outs and renovation.', description: 'Design, material planning and site work together for smooth renovations and fit-outs.', bullets: ['Complete design-to-finish work', 'Shop and office fit-outs', 'Home renovation and upgrades', 'Material and finishing checks'] },
+  { id: 'facade-exterior', title: 'Facade & Exterior', short: 'Clean, modern building exteriors and elevation work.', description: 'Front elevations, cladding, railings and exterior lighting designed to last.', bullets: ['Modern elevation design', 'HPL, stone and cladding work', 'Glass, balcony and railing design', 'Exterior lighting concepts'] },
+  { id: 'property-solutions', title: 'Property Solutions', short: 'Property enquiries and development support.', description: 'Simple guidance for residential and commercial property needs in Faridabad.', bullets: ['Residential property enquiries', 'Commercial property enquiries', 'Sale and purchase help', 'Plot and development options'] },
 ];
 
 export const process = [
