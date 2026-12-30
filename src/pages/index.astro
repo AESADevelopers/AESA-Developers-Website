@@ -2,37 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { company, services, process } from '../data';
+import { company, services, process, portfolio } from '../data';
 
-const featuredProjects = [
-  {
-    image: 'office-site-progress.webp',
-    alt: 'Completed and on-site office interior work in Faridabad',
-    status: 'Completed',
-    title: 'Office interior & site work',
-    type: 'Commercial Office',
-    location: 'Faridabad',
-    scope: 'Interior fit-out & finishing',
-  },
-  {
-    image: 'facade-journey.webp',
-    alt: 'Residential facade design and ongoing construction stages',
-    status: 'Ongoing',
-    title: 'Residential facade & structure',
-    type: 'Residential',
-    location: 'Faridabad',
-    scope: 'Facade design & civil execution',
-  },
-  {
-    image: 'bathroom-journey.webp',
-    alt: 'Bathroom renovation from site work to finished interior',
-    status: 'Completed',
-    title: 'Bathroom renovation & finish',
-    type: 'Residential Interior',
-    location: 'Faridabad',
-    scope: 'Renovation, tiling & fittings',
-  },
-];
+const featuredSlugs = ['forever-resort', 'kalista-showroom', 'luxury-residence-faridabad'];
+const featuredProjects = featuredSlugs
+  .map((slug) => portfolio.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
 const serviceVisuals: Record<string, { body: string; bullets: string[] }> = {
   'construction-civil-work': {
@@ -97,10 +72,10 @@ const faqs = [
 <Base current="home" title="AESA Developers | Architecture, Interiors & Construction in Faridabad" description="Homes, interiors and construction in Faridabad — from design to finishing, one team. Free site visit with clear scope and cost before work starts.">
   <section class="aesa-home">
     <div class="aesa-stage">
-      <div class="stage-image"><img src="/assets/hero-architecture-unsplash.webp" alt="Contemporary residence with textured concrete walls and deep-set windows" width="1600" height="1067" fetchpriority="high" /><div class="stage-sky"></div>
+      <div class="stage-image"><img src="/assets/hero-elevation.webp" alt="Illuminated classical facade elevation by AESA Developers in Delhi NCR" width="1600" height="1067" fetchpriority="high" /><div class="stage-sky"></div>
         <div class="stage-copy">
-          <span class="stage-eyebrow">AESA Developers / Faridabad</span>
-          <h1>Spaces shaped<br /><em>with intention.</em></h1>
+          <span class="stage-eyebrow">AESA Developers / Faridabad · Delhi NCR</span>
+          <h1>Luxury Architecture, Interiors &amp; Construction <em>in Delhi NCR.</em></h1>
           <p>Free site visit. Clear scope and cost before work starts.</p>
           <div class="stage-actions">
             <Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="hero">Book Free Site Visit</Button>
@@ -169,15 +144,15 @@ const faqs = [
     <div class="work-masonry">
       {featuredProjects.map((project, index) => (
         <article class:list={['work-piece', `work-piece-${index + 1}`]}>
-          <a href="/projects" class="work-image">
-            <img src={`/assets/portfolio/${project.image}`} alt={project.alt} loading="lazy" />
+          <a href={`/projects/${project.slug}`} class="work-image">
+            <img src={`/assets/portfolio/${project.image}`} alt={project.alt} width="1200" height="900" loading="lazy" />
             <span class="work-status glass">{project.status}</span>
             <span class="work-open">↗</span>
           </a>
           <div class="work-caption">
-            <span>{project.type} · {project.location}</span>
-            <h3>{project.title}</h3>
-            <small class="work-scope">Scope: {project.scope}</small>
+            <span>{project.projectType} · {project.location}</span>
+            <h3><a href={`/projects/${project.slug}`}>{project.title}</a></h3>
+            <small class="work-scope">{project.area} · {project.duration}</small>
           </div>
         </article>
       ))}

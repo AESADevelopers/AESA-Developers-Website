@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { company, services, legal } from '../data';
+import { company, services, legal, portfolio } from '../data';
 
 export function getStaticPaths() {
   return ['about', 'services', 'projects', 'contact', 'privacy', 'terms'].map((slug) => ({ params: { slug } }));
@@ -19,119 +19,6 @@ const pages = {
 };
 const page = pages[routeName] || { title: 'Page not found | AESA Developers', description: 'AESA Developers — architecture, interiors and construction in Faridabad and Delhi NCR.' };
 const isLegal = routeName === 'privacy' || routeName === 'terms';
-
-const portfolio = [
-  {
-    image: 'office-site-progress.webp',
-    title: 'Commercial office interior & site work',
-    status: 'Completed',
-    projectType: 'Commercial Office',
-    location: 'Faridabad',
-    scope: 'Interior fit-out, false ceiling, lighting & site execution',
-    description: 'Completed commercial office interior executed on site with coordinated ceiling, electrical and finishing work.',
-    filters: 'completed interiors commercial construction site-progress',
-    alt: 'Commercial office interior site work in Faridabad',
-  },
-  {
-    image: 'bathroom-journey.webp',
-    title: 'Modern bathroom renovation',
-    status: 'Completed',
-    projectType: 'Residential Interior',
-    location: 'Faridabad',
-    scope: 'Civil dismantling, plumbing, waterproofing, tiling & fittings',
-    description: 'Full bathroom upgrade from bare site work to clean, finished tiling and fixtures.',
-    filters: 'completed interiors construction site-progress',
-    alt: 'Bathroom renovation from site work to finished look',
-  },
-  {
-    image: 'facade-journey.webp',
-    title: 'Residential facade & civil execution',
-    status: 'Ongoing',
-    projectType: 'Residential',
-    location: 'Faridabad',
-    scope: 'Elevation design, civil structure & exterior cladding',
-    description: 'Facade design and on-site construction stages progressing with itemised material checks.',
-    filters: 'ongoing architecture construction site-progress',
-    alt: 'Residential facade design and ongoing construction work',
-  },
-  {
-    image: 'bedroom-progress.webp',
-    title: 'Bedroom interior & wardrobe execution',
-    status: 'Ongoing',
-    projectType: 'Residential Interior',
-    location: 'Faridabad',
-    scope: 'Wardrobe carpentry, false ceiling, electrical & finishing',
-    description: 'On-site bedroom interior work alongside the approved design direction.',
-    filters: 'ongoing interiors construction site-progress',
-    alt: 'Bedroom interior under construction beside design visual',
-  },
-  {
-    image: 'wardrobe-journey.webp',
-    title: 'Custom wardrobe & storage work',
-    status: 'Completed',
-    projectType: 'Residential Interior',
-    location: 'Faridabad',
-    scope: 'Carpentry, laminate finish & hardware installation',
-    description: 'Custom-built bedroom wardrobe from site framing to final laminate and handle finish.',
-    filters: 'completed interiors site-progress',
-    alt: 'Custom wardrobe from site work to finished look',
-  },
-  {
-    image: 'taupe-kitchen.webp',
-    title: 'Modular kitchen & material concept',
-    status: 'Concept',
-    projectType: 'Residential Interior',
-    location: 'Faridabad / Delhi NCR',
-    scope: 'Kitchen layout, material board & 3D visualisation',
-    description: 'Design concept showing kitchen layout, storage planning and warm neutral finishes.',
-    filters: 'concept interiors planning',
-    alt: 'Kitchen concept visual and material board',
-  },
-  {
-    image: 'office-interior-concept.webp',
-    title: 'Studio & office interior concept',
-    status: 'Concept',
-    projectType: 'Commercial Office',
-    location: 'Faridabad / Delhi NCR',
-    scope: 'Space planning, workstation layout & 3D concept',
-    description: 'Concept visual for an open office layout with built-in storage and warm lighting.',
-    filters: 'concept interiors commercial',
-    alt: 'Office interior concept visual',
-  },
-  {
-    image: 'luxury-facade.webp',
-    title: 'Contemporary residence facade concept',
-    status: 'Concept',
-    projectType: 'Residential Exterior',
-    location: 'Faridabad / Delhi NCR',
-    scope: '3D elevation design, stone & timber cladding',
-    description: 'Concept elevation visual showing layered stone, glass and warm timber details.',
-    filters: 'concept architecture',
-    alt: 'Contemporary residential facade concept',
-  },
-  {
-    image: 'retail-store-classic.webp',
-    title: 'Retail storefront concept',
-    status: 'Concept',
-    projectType: 'Commercial Retail',
-    location: 'Faridabad / Delhi NCR',
-    scope: 'Facade design, display windows & exterior lighting',
-    description: 'Concept visual for a retail shopfront with arched display windows.',
-    filters: 'concept architecture commercial',
-    alt: 'Retail storefront concept visual',
-  },
-  {
-    image: 'residential-working-plan.webp',
-    title: 'Residential working floor plan',
-    status: 'Concept',
-    projectType: 'Residential Planning',
-    location: 'Faridabad / Delhi NCR',
-    scope: '2D working drawings & room layout planning',
-    description: 'Working floor plan drawing prepared for site layout and execution.',
-    filters: 'concept architecture planning',
-    alt: 'Residential working plan drawing',
-  },
-];
 ---
 <Base current={routeName} title={page.title} description={page.description}>
   {routeName === 'about' && <>
@@ -202,7 +89,7 @@ const portfolio = [
   </>}
   {routeName === 'projects' && <>
     <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Portfolio</span></div><h1>Real site work.<br /><em>Design concepts.</em></h1><p>Completed and ongoing site work is shown first, followed by concept visuals. Every card shows status, project type, location and scope.</p><Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="projects_hero">Book Free Site Visit</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/office-site-progress.webp" alt="Real site work by AESA Developers" /><span>Completed &amp; ongoing work</span></div></section>
-    <section class="project-areas"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Selected work &amp; concepts</span></div><h2 class="section-title">Site work first,<br /><em>concepts below.</em></h2><p class="portfolio-intro">Browse completed work, projects in progress and design studies. Every entry is labelled by status so you can see what has been built and what is a concept.</p><div class="project-status-summary" aria-label="Portfolio overview"><div><strong>{portfolio.filter((item) => item.status === 'Completed').length}</strong><span>Completed</span></div><div><strong>{portfolio.filter((item) => item.status === 'Ongoing').length}</strong><span>In progress</span></div><div><strong>{portfolio.filter((item) => item.status === 'Concept').length}</strong><span>Design concepts</span></div></div><div class="project-filter-heading"><span>Explore by status or type</span><p class="portfolio-result-count" aria-live="polite">Showing {portfolio.length} items</p></div><div class="project-filters glass" role="group" aria-label="Filter portfolio images"><span class="filter-pill" aria-hidden="true"></span>{[['all','All'],['completed','Completed'],['ongoing','Ongoing'],['concept','Concept'],['interiors','Interiors'],['architecture','Architecture'],['commercial','Commercial']].map(([key,label],index)=><button type="button" class:list={{'is-active':index===0}} aria-pressed={index===0?'true':'false'} data-filter={key}>{label}</button>)}</div><div class="portfolio-gallery">{portfolio.map((item,index)=><article class="portfolio-item" data-portfolio-item data-categories={item.filters}><button type="button" class="portfolio-open" data-portfolio-open data-index={index} aria-label={`View ${item.title}`}><img src={`/assets/portfolio/${item.image}`} alt={item.alt} loading="lazy" /><span class:list={['status-badge glass', `status-${item.status.toLowerCase()}`]}>{item.status}</span><b aria-hidden="true">↗</b></button><div class="portfolio-caption"><small>{item.projectType} · {item.location}</small><h3>{item.title}</h3><p class="portfolio-scope"><strong>Scope:</strong> {item.scope}</p><p>{item.description}</p></div></article>)}</div><dialog class="portfolio-dialog" data-lenis-prevent aria-label="Portfolio image detail"><button class="dialog-close glass" type="button" aria-label="Close image detail">×</button><button class="dialog-prev glass" type="button" aria-label="Previous image">←</button><figure><img class="dialog-image" alt="" /><figcaption><small class="dialog-category"></small><h2 class="dialog-title"></h2><p class="dialog-description"></p><span class="dialog-classification"></span></figcaption></figure><button class="dialog-next glass" type="button" aria-label="Next image">→</button></dialog></div></section>
+    <section class="project-areas"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Selected work &amp; concepts</span></div><h2 class="section-title">Site work first,<br /><em>concepts below.</em></h2><p class="portfolio-intro">Browse completed work, projects in progress and design studies. Every entry is labelled by status so you can see what has been built and what is a concept.</p><div class="project-status-summary" aria-label="Portfolio overview"><div><strong>{portfolio.filter((item) => item.status === 'Completed').length}</strong><span>Completed</span></div><div><strong>{portfolio.filter((item) => item.status === 'Ongoing').length}</strong><span>In progress</span></div><div><strong>{portfolio.filter((item) => item.status === 'Concept').length}</strong><span>Design concepts</span></div></div><div class="project-filter-heading"><span>Explore by status or type</span><p class="portfolio-result-count" aria-live="polite">Showing {portfolio.length} items</p></div><div class="project-filters glass" role="group" aria-label="Filter portfolio images"><span class="filter-pill" aria-hidden="true"></span>{[['all','All'],['completed','Completed'],['ongoing','Ongoing'],['concept','Concept'],['residential','Residential'],['interiors','Interiors'],['architecture','Architecture'],['commercial','Commercial']].map(([key,label],index)=><button type="button" class:list={{'is-active':index===0}} aria-pressed={index===0?'true':'false'} data-filter={key}>{label}</button>)}</div><div class="portfolio-gallery">{portfolio.map((item,index)=><article class="portfolio-item" data-portfolio-item data-categories={item.filters}><button type="button" class="portfolio-open" data-portfolio-open data-index={index} aria-label={`View ${item.title}`}><img src={`/assets/portfolio/${item.image}`} alt={item.alt} width="1200" height="900" loading="lazy" /><span class:list={['status-badge glass', `status-${item.status.toLowerCase()}`]}>{item.status}</span><b aria-hidden="true">↗</b></button><div class="portfolio-caption"><small>{item.projectType} · {item.location} · {item.area}</small><h3><a href={`/projects/${item.slug}`}>{item.title}</a></h3><p class="portfolio-scope"><strong>Scope:</strong> {item.scope}</p><p>{item.description}</p><a class="portfolio-detail-link" href={`/projects/${item.slug}`}>View project details, materials &amp; before/after →</a></div></article>)}</div><dialog class="portfolio-dialog" data-lenis-prevent aria-label="Portfolio image detail"><button class="dialog-close glass" type="button" aria-label="Close image detail">×</button><button class="dialog-prev glass" type="button" aria-label="Previous image">←</button><figure><img class="dialog-image" alt="" /><figcaption><small class="dialog-category"></small><h2 class="dialog-title"></h2><p class="dialog-description"></p><span class="dialog-classification"></span><a class="dialog-detail-link" href="#">Open full project page →</a></figcaption></figure><button class="dialog-next glass" type="button" aria-label="Next image">→</button></dialog></div></section>
     <section class="concept-section"><div class="wrap concept-inner"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Concept visuals</span></div><div data-reveal><span class="concept-tag">Concept · Visualisation &amp; Planning</span><h2>Ideas to help<br /><em>plan your space.</em></h2><p>These are design concept visuals shown separately from completed and ongoing site work.</p><div class="concept-visuals"><figure><img loading="lazy" src="/assets/portfolio/office-interior-concept.webp" alt="Office interior concept" /><figcaption><span>Concept</span><b>Commercial Office · Faridabad · Space planning &amp; 3D</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/retail-store-minimal.webp" alt="Retail store concept" /><figcaption><span>Concept</span><b>Commercial Retail · Faridabad · Storefront design</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/luxury-facade.webp" alt="Residential facade concept" /><figcaption><span>Concept</span><b>Residential · Faridabad · Exterior elevation</b></figcaption></figure></div></div></div></section>
   </>}
   {routeName === 'contact' && <>
@@ -335,9 +222,11 @@ const portfolio = [
     dialogImage.src = `/assets/portfolio/${project.image}`;
     dialogImage.alt = project.alt;
     dialog.querySelector('.dialog-title').textContent = project.title;
-    dialog.querySelector('.dialog-description').textContent = `${project.description} Scope: ${project.scope}.`;
+    dialog.querySelector('.dialog-description').textContent = `${project.description} Area: ${project.area}. Duration: ${project.duration}.`;
     dialog.querySelector('.dialog-category').textContent = `${project.projectType} · ${project.location}`;
     dialog.querySelector('.dialog-classification').textContent = project.status;
+    const detailLink = dialog.querySelector('.dialog-detail-link');
+    if (detailLink) detailLink.href = `/projects/${project.slug}`;
   };
 
   document.querySelectorAll('[data-portfolio-open]').forEach((button) => button.addEventListener('click', () => {

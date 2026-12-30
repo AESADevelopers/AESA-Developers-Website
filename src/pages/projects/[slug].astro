@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import { company, portfolio, type ProjectItem } from '../../data';
+
+export function getStaticPaths() {
+  return portfolio.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prevProject: portfolio[(index - 1 + portfolio.length) % portfolio.length],
+      nextProject: portfolio[(index + 1) % portfolio.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prevProject: ProjectItem;
+  nextProject: ProjectItem;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const siteVisitForProject = `Hi AESA, I would like to book a free site visit regarding ${project.title}. Project type, location and size: `;
+---
+<Base
+  current="projects"
+  title={`${project.title} | Projects — AESA Developers`}
+  description={`${project.title} (${project.status}) in ${project.location} — ${project.area}, ${project.duration}. ${project.scope}.`}
+>
+  <section class="page-hero project-detail-hero">
+    <div class="wrap page-hero-inner">
+      <div class="section-mark">
+        <span class="mark-dot"></span>
+        <span>{project.status} · {project.projectType} · {project.location}</span>
+      </div>
+      <h1>{project.title}</h1>
+      <p>{project.description}</p>
+      <div class="project-hero-actions">
+        <Button
+          href={company.wa(siteVisitForProject)}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="primary"
+          size="hero"
+          icon="whatsapp"
+          magnetic={true}
+          surface="dark"
+          data-track="whatsapp"
+          data-track-location={`project_${project.slug}`}
+        >
+          Book Free Site Visit
+        </Button>
+        <Button href="/projects" variant="secondary" size="hero" surface="dark">All Projects</Button>
+      </div>
+    </div>
+    <div class="page-hero-visual">
+      <img src={`/assets/portfolio/${project.image}`} alt={project.alt} width="1200" height="900" fetchpriority="high" />
+      <span>{project.status} · {project.location}</span>
+    </div>
+  </section>
+
+  <section class="project-specs-section">
+    <div class="wrap">
+      <div class="section-mark" data-reveal><span class="mark-dot"></span><span>Project Details</span></div>
+      <div class="project-specs-grid">
+        <article class="project-spec-card" data-reveal>
+          <span>Area</span>
+          <strong>{project.area}</strong>
+        </article>
+        <article class="project-spec-card" data-reveal>
+          <span>Execution Duration</span>
+          <strong>{project.duration}</strong>
+        </article>
+        <article class="project-spec-card" data-reveal>
+          <span>Location &amp; Status</span>
+          <strong>{project.location} · {project.status}</strong>
+        </article>
+        <article class="project-spec-card" data-reveal>
+          <span>Scope of Work</span>
+          <strong>{project.scope}</strong>
+        </article>
+      </div>
+
+      <div class="project-materials-box" data-reveal>
+        <h2>Materials &amp; Finishes</h2>
+        <ul class="project-materials-list">
+          {project.materials.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-before-after">
+    <div class="wrap">
+      <div class="section-mark" data-reveal><span class="mark-dot"></span><span>Before &amp; After / Stage Comparison</span></div>
+      <h2 class="section-title" data-reveal>From plan &amp; site<br /><em>to finished space.</em></h2>
+      <div class="before-after-grid">
+        <figure class="before-after-card" data-reveal>
+          <div class="before-after-img">
+            <img src={`/assets/portfolio/${project.beforeImage}`} alt={`${project.title} — ${project.beforeLabel}`} width="1200" height="900" loading="lazy" />
+            <span class="status-badge glass">Before / Stage</span>
+          </div>
+          <figcaption>{project.beforeLabel}</figcaption>
+        </figure>
+        <figure class="before-after-card" data-reveal>
+          <div class="before-after-img">
+            <img src={`/assets/portfolio/${project.afterImage}`} alt={`${project.title} — ${project.afterLabel}`} width="1200" height="900" loading="lazy" />
+            <span class="status-badge glass status-completed">After / Result</span>
+          </div>
+          <figcaption>{project.afterLabel}</figcaption>
+        </figure>
+      </div>
+
+      <nav class="project-pager" aria-label="More projects">
+        <a class="project-pager-link" href={`/projects/${prevProject.slug}`}>
+          <span>← Previous project</span>
+          <strong>{prevProject.title}</strong>
+        </a>
+        <a class="project-pager-link project-pager-next" href={`/projects/${nextProject.slug}`}>
+          <span>Next project →</span>
+          <strong>{nextProject.title}</strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+</Base>
