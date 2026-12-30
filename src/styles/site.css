@@ -4106,3 +4106,261 @@ html.hero-rise .stage-copy h1 {
 }
 
 
+
+
+/* ==========================================================================
+   GOOGLE REVIEW SECTION, COST SECTION, 768px MOBILE STICKY BAR & OPTIMISATION
+   ========================================================================== */
+.site-page .home-google-review {
+  padding: 20px max(7vw, calc((100vw - 1360px) / 2));
+  background: #f5f2ec;
+  border-top: 1px solid rgba(25, 26, 25, 0.08);
+  border-bottom: 1px solid rgba(25, 26, 25, 0.08);
+}
+.site-page .google-review-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.site-page .google-review-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: none !important;
+}
+.site-page .google-stars {
+  color: #c98a18;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.site-page .home-cost {
+  padding: clamp(56px, 6vw, 92px) max(7vw, calc((100vw - 1360px) / 2));
+  background: #ebe8e1;
+  border-bottom: 1px solid rgba(25, 26, 25, 0.1);
+}
+.site-page .cost-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 32px 56px;
+}
+.site-page .cost-copy h2 {
+  margin: 14px 0 16px;
+  font-family: var(--font-sans);
+  font-size: var(--type-h2);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.site-page .cost-copy p {
+  max-width: 62ch;
+  margin: 0;
+  color: #2b2a27;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.site-page .cost-copy .cost-second-opinion {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--copper);
+  color: var(--ink);
+  font-weight: 500;
+}
+.site-page .cost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .site-page .cost-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Mobile Sticky Bar (< 768px): 3 equal actions with icons, min 56px, safe-area-inset-bottom */
+.site-page .mobile-contact-bar {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .site-page .mobile-contact-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 180;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-height: calc(56px + env(safe-area-inset-bottom));
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(245, 242, 236, 0.96);
+    border-top: 1px solid rgba(25, 26, 25, 0.14);
+    box-shadow: 0 -6px 20px rgba(11, 14, 16, 0.08);
+  }
+  .site-page .mobile-contact-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(25, 26, 25, 0.22);
+    color: #191a19;
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .site-page .mobile-contact-bar a:nth-child(2) {
+    border-color: #168c4c;
+    background: #168c4c;
+    color: #ffffff;
+  }
+  .site-page .mobile-contact-bar a:nth-child(3) {
+    border-color: #78472c;
+    background: #78472c;
+    color: #f5f2ec;
+  }
+  .site-page .mobile-contact-bar .social-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+  /* Hide sticky bar when mobile menu or lightbox is open */
+  body.menu-open .mobile-contact-bar,
+  body:has(.portfolio-dialog[open]) .mobile-contact-bar {
+    display: none !important;
+  }
+  /* Page bottom padding so sticky bar never covers footer links */
+  .site-page .footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+  /* Mobile section padding 56-64px, body >= 16px, single-column layouts */
+  .site-page .home-intro,
+  .site-page .home-cost,
+  .site-page .home-work,
+  .site-page .home-expertise,
+  .site-page .home-journey,
+  .site-page .home-approach,
+  .site-page .home-faq,
+  .site-page .home-final,
+  .site-page .about-story,
+  .site-page .principles,
+  .site-page .people-section,
+  .site-page .services-page,
+  .site-page .project-areas,
+  .site-page .contact-page {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  .site-page .cost-actions,
+  .site-page .cost-actions .aesa-btn {
+    width: 100%;
+  }
+}
+
+/* Reduce blur, glows & cursor effects on touch devices for smooth scrolling */
+@media (hover: none), (pointer: coarse) {
+  .site-page .glass,
+  .site-page .site-header,
+  .site-page .site-header-home {
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  .site-page .home-final::before,
+  .site-page .project-areas::before,
+  .site-page .contact-page::before,
+  .site-page .home-journey::before,
+  .site-page .why-card::after,
+  .site-page .site-header .header-inner::before {
+    display: none !important;
+  }
+}
+
+
+/* About Page Team Photos: 4:5 ratio, rounded corners, faces uncropped */
+.site-page .person-card-featured {
+  grid-template-columns: 140px minmax(0, 1fr) !important;
+  gap: 24px !important;
+}
+.site-page .person-photo {
+  width: 140px !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #242321;
+}
+.site-page .person-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+@media (max-width: 700px) {
+  .site-page .person-card-featured {
+    grid-template-columns: 1fr !important;
+  }
+  .site-page .person-photo {
+    width: min(220px, 100%) !important;
+  }
+}
+
+
+/* Overlapping Avatar Stack for Google Rating Section */
+.site-page .google-review-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+.site-page .google-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+.site-page .google-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 2px solid #f5f2ec;
+  overflow: hidden;
+  background: #ffffff;
+  flex: 0 0 38px;
+  box-shadow: 0 2px 8px rgba(11, 14, 16, 0.08);
+}
+.site-page .google-avatar + .google-avatar {
+  margin-left: -10px;
+}
+.site-page .google-avatar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.site-page .google-avatar-mono {
+  background: #d9821f;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.site-page .google-avatar-more {
+  background: #e4dfd7;
+  color: #191a19;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}

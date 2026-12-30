@@ -6,7 +6,9 @@ export const company = {
   email: 'helloaesadevelopers@gmail.com',
   address: 'SCO 12A, Opposite The Resort, Sector 75, Faridabad, Haryana 121004',
   instagram: 'https://www.instagram.com/aesa_developers/',
-  estimateMessage: 'Hi AESA Developers, I want a free site visit and estimate. Project type: | Location: | Size:',
+  googleBusiness: 'https://share.google/WpUp6a7qu4ylYOKAO',
+  siteVisitMessage: 'Hi AESA, I would like to book a free site visit. Project type, location and size: ',
+  generalWaMessage: 'Hi AESA Developers, I would like to discuss my project.',
   wa: (message: string) => `https://wa.me/917290060047?text=${encodeURIComponent(message)}`,
 };
 

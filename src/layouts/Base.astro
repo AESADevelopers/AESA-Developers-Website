@@ -154,11 +154,16 @@ const socialImage = Astro.site ? new URL('/assets/hero-architecture-unsplash.web
       <div class="wrap footer-top">
         <div class="footer-brand"><a class="brand" href="/" aria-label="AESA Developers home"><img src="/assets/aesa-developers-wordmark.png" alt="AESA Developers" /></a><p>Architecture, interiors and construction.<br />Planned around the way you use a space.</p><span class="footer-line">Design · Build · Elevate</span></div>
         <nav class="footer-links" aria-label="Footer navigation"><p>Explore</p><a href="/about">About AESA</a><a href="/services">Services</a><a href="/projects">Projects</a><a href="/contact">Contact</a></nav>
-        <nav class="footer-links" aria-label="Contact AESA"><p>Talk to us</p><a href="tel:+917290060047" data-track="call" data-track-location="footer">Call · +91 72900 60047</a><a href={`mailto:${company.email}`}>{company.email}</a><a class="social-action" href={company.instagram} target="_blank" rel="noopener noreferrer"><SocialIcon name="instagram" />Instagram <span aria-hidden="true">↗</span></a><a class="social-action" href={company.wa(company.estimateMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location="footer"><SocialIcon name="whatsapp" />WhatsApp for Free Estimate <span aria-hidden="true">↗</span></a></nav>
+        <nav class="footer-links" aria-label="Contact AESA"><p>Talk to us</p><a href="tel:+917290060047" data-track="call" data-track-location="footer">Call · +91 72900 60047</a><a href={`mailto:${company.email}`}>{company.email}</a><a class="social-action" href={company.instagram} target="_blank" rel="noopener noreferrer"><SocialIcon name="instagram" />Instagram <span aria-hidden="true">↗</span></a><a class="social-action" href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location="footer"><SocialIcon name="whatsapp" />Discuss on WhatsApp <span aria-hidden="true">↗</span></a></nav>
         <address class="footer-address"><p>Visit</p><span>SCO 12A, Opposite The Resort<br />Sector 75, Faridabad<br />Haryana 121004</span><small>Open daily · 10 am–8 pm</small></address>
       </div>
       <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} AESA Developers</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span><span>Design · Build · Elevate</span></div>
     </footer>
+    <nav class="mobile-contact-bar" aria-label="Quick contact actions" transition:persist="mobile-contact-bar" transition:name="mobile-contact-bar">
+      <a href="tel:+917290060047" data-track="call" data-track-location="mobile_sticky_bar"><SocialIcon name="phone" /><span>Call</span></a>
+      <a href={company.wa(company.generalWaMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location="mobile_sticky_bar"><SocialIcon name="whatsapp" /><span>WhatsApp</span></a>
+      <a href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location="mobile_sticky_bar_site_visit"><SocialIcon name="calendar" /><span>Site Visit</span></a>
+    </nav>
     <script>
       import Lenis from 'lenis';
 
@@ -445,7 +450,7 @@ const socialImage = Astro.site ? new URL('/assets/hero-architecture-unsplash.web
         revealObserver = null;
 
         const autoTargets = document.querySelectorAll<HTMLElement>(
-          '.work-piece, .service-editorial-item, .journey-step, .faq-list details, .estimate-inner, .why-card'
+          '.work-piece, .service-editorial-item, .journey-step, .faq-list details, .cost-inner, .why-card'
         );
         autoTargets.forEach((el) => {
           if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
