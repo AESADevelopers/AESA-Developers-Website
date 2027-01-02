@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import SocialIcon from '../components/SocialIcon.astro';
-import { company, services, legal, portfolio } from '../data';
+import { company, services, legal, portfolio, projectMetaText } from '../data';
 
 export function getStaticPaths() {
   return ['about', 'services', 'projects', 'contact', 'privacy', 'terms'].map((slug) => ({ params: { slug } }));
@@ -13,7 +13,7 @@ const routeName = route === 'services' || route === 'projects' || route === 'con
 const pages = {
   about: { title: 'About AESA Developers | Sector 75, Faridabad', description: 'Meet Sujal Goyal and the AESA Developers team in Sector 75, Faridabad. Clear scope, itemised costing and reliable site execution.' },
   services: { title: 'Services | AESA Developers — Faridabad', description: 'Construction & Civil Work, Interior Design, Architecture & Planning, Turnkey & Renovation, Facade & Exterior, and Property Solutions in Faridabad.' },
-  projects: { title: 'Projects & Portfolio | AESA Developers — Faridabad', description: 'Real site work, completed projects, ongoing work and design concepts by AESA Developers in Faridabad and Delhi NCR.' },
+  projects: { title: 'Projects & Portfolio | AESA Developers, Faridabad', description: 'Completed projects, renovation proposals, design visualisations, concepts and professional experience by AESA Developers.' },
   contact: { title: 'Contact AESA Developers | Book Free Site Visit', description: 'Book a free site visit with clear scope and cost in Faridabad and Delhi NCR. Call or WhatsApp 72900 60047.' },
   privacy: { ...legal.privacy }, terms: { ...legal.terms },
 };
@@ -84,16 +84,85 @@ const isLegal = routeName === 'privacy' || routeName === 'terms';
   </>}
   {routeName === 'services' && <>
     <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Services</span></div><h1>Design, detail,<br /><em>deliver.</em></h1><p>One team for construction, interiors, architecture and renovation in Faridabad and Delhi NCR.</p><Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="services_hero">Book Free Site Visit</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/office-interior-concept.webp" alt="Office interior concept" /><span>AESA Developers · Services</span></div></section>
-    <section class="services-page"><div class="wrap"><div class="service-intro"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>What we do</span></div><p data-reveal>We share a clear scope and item-wise cost breakup before work starts. Choose the service you need or talk to us for complete end-to-end work.</p></div><nav class="service-jump-links" aria-label="Explore services">{services.map((service, index) => <a href={`#${service.id}`}><span>0{index + 1}</span>{service.title}<span aria-hidden="true">↘</span></a>)}</nav>{services.map((service, index) => <article class="service-detail" id={service.id} data-reveal><span class="service-detail-num">0{index + 1}</span><div class="service-detail-main"><h2>{service.title}</h2><p>{service.description}</p><ul>{service.bullets.map((bullet) => <li>{bullet}</li>)}</ul></div><div class="service-card-action service-detail-action"><a class="service-wa-btn" href={company.wa(`Hi AESA, I would like to discuss ${service.title}. Project type, location and size: `)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location={`services_page_${service.id}`}><span class="service-wa-fill" aria-hidden="true"></span><span class="service-wa-left"><SocialIcon name="whatsapp" /><span class="cta-label-full">Discuss on WhatsApp</span><span class="cta-label-short">Discuss on WhatsApp</span></span><svg class="service-wa-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><p class="service-wa-helper">Share your plot size and requirement</p></div></article>)}</div></section>
+    <section class="services-page"><div class="wrap"><div class="service-intro"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>What we do</span></div><p data-reveal>We share a clear scope and item-wise cost breakup before work starts. Choose the service you need or talk to us for complete end-to-end work.</p></div><nav class="service-jump-links" aria-label="Explore services">{services.map((service, index) => <a href={`#${service.id}`}><span>0{index + 1}</span>{service.title}<span aria-hidden="true">↘</span></a>)}</nav>{services.map((service, index) => <article class="service-detail" id={service.id} data-reveal><span class="service-detail-num">0{index + 1}</span><div class="service-detail-main"><h2>{service.title}</h2><p>{service.description}</p><ul>{service.bullets.map((bullet) => <li>{bullet}</li>)}</ul><a class="portfolio-detail-link" href="/projects">View related projects →</a></div><div class="service-card-action service-detail-action"><a class="service-wa-btn" href={company.wa(`Hi AESA, I would like to discuss ${service.title}. Project type, location and size: `)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-location={`services_page_${service.id}`}><span class="service-wa-fill" aria-hidden="true"></span><span class="service-wa-left"><SocialIcon name="whatsapp" /><span class="cta-label-full">Discuss on WhatsApp</span><span class="cta-label-short">Discuss on WhatsApp</span></span><svg class="service-wa-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><p class="service-wa-helper">Share your plot size and requirement</p></div></article>)}</div></section>
     <section class="service-process"><div class="wrap service-process-inner"><div class="section-mark"><span class="mark-dot"></span><span>Our process</span></div><div><h2>Clear steps.<br /><em>No surprises.</em></h2><p>Every project starts with a free site visit and a discussion about your requirements. Then we prepare a clear scope and cost breakup before construction or interior work begins.</p></div></div></section>
   </>}
-  {routeName === 'projects' && <>
-    <section class="page-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Portfolio</span></div><h1>Real site work.<br /><em>Design concepts.</em></h1><p>Completed and ongoing site work is shown first, followed by concept visuals. Every card shows status, project type, location and scope.</p><Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="projects_hero">Book Free Site Visit</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/office-site-progress.webp" alt="Real site work by AESA Developers" /><span>Completed &amp; ongoing work</span></div></section>
-    <section class="project-areas"><div class="wrap"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Selected work &amp; concepts</span></div><h2 class="section-title">Site work first,<br /><em>concepts below.</em></h2><p class="portfolio-intro">Browse completed work, projects in progress and design studies. Every entry is labelled by status so you can see what has been built and what is a concept.</p><div class="project-status-summary" aria-label="Portfolio overview"><div><strong>{portfolio.filter((item) => item.status === 'Completed').length}</strong><span>Completed</span></div><div><strong>{portfolio.filter((item) => item.status === 'Ongoing').length}</strong><span>In progress</span></div><div><strong>{portfolio.filter((item) => item.status === 'Concept').length}</strong><span>Design concepts</span></div></div><div class="project-filter-heading"><span>Explore by status or type</span><p class="portfolio-result-count" aria-live="polite">Showing {portfolio.length} items</p></div><div class="project-filters glass" role="group" aria-label="Filter portfolio images"><span class="filter-pill" aria-hidden="true"></span>{[['all','All'],['completed','Completed'],['ongoing','Ongoing'],['concept','Concept'],['residential','Residential'],['interiors','Interiors'],['architecture','Architecture'],['commercial','Commercial']].map(([key,label],index)=><button type="button" class:list={{'is-active':index===0}} aria-pressed={index===0?'true':'false'} data-filter={key}>{label}</button>)}</div><div class="portfolio-gallery">{portfolio.map((item,index)=><article class="portfolio-item" data-portfolio-item data-categories={item.filters}><button type="button" class="portfolio-open" data-portfolio-open data-index={index} aria-label={`View ${item.title}`}><img src={`/assets/portfolio/${item.image}`} alt={item.alt} width="1200" height="900" loading="lazy" /><span class:list={['status-badge glass', `status-${item.status.toLowerCase()}`]}>{item.status}</span><b aria-hidden="true">↗</b></button><div class="portfolio-caption"><small>{item.projectType} · {item.location} · {item.area}</small><h3><a href={`/projects/${item.slug}`}>{item.title}</a></h3><p class="portfolio-scope"><strong>Scope:</strong> {item.scope}</p><p>{item.description}</p><a class="portfolio-detail-link" href={`/projects/${item.slug}`}>View project details, materials &amp; before/after →</a></div></article>)}</div><dialog class="portfolio-dialog" data-lenis-prevent aria-label="Portfolio image detail"><button class="dialog-close glass" type="button" aria-label="Close image detail">×</button><button class="dialog-prev glass" type="button" aria-label="Previous image">←</button><figure><img class="dialog-image" alt="" /><figcaption><small class="dialog-category"></small><h2 class="dialog-title"></h2><p class="dialog-description"></p><span class="dialog-classification"></span><a class="dialog-detail-link" href="#">Open full project page →</a></figcaption></figure><button class="dialog-next glass" type="button" aria-label="Next image">→</button></dialog></div></section>
-    <section class="concept-section"><div class="wrap concept-inner"><div class="section-mark" data-reveal><span class="mark-dot"></span><span>Concept visuals</span></div><div data-reveal><span class="concept-tag">Concept · Visualisation &amp; Planning</span><h2>Ideas to help<br /><em>plan your space.</em></h2><p>These are design concept visuals shown separately from completed and ongoing site work.</p><div class="concept-visuals"><figure><img loading="lazy" src="/assets/portfolio/office-interior-concept.webp" alt="Office interior concept" /><figcaption><span>Concept</span><b>Commercial Office · Faridabad · Space planning &amp; 3D</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/retail-store-minimal.webp" alt="Retail store concept" /><figcaption><span>Concept</span><b>Commercial Retail · Faridabad · Storefront design</b></figcaption></figure><figure><img loading="lazy" src="/assets/portfolio/luxury-facade.webp" alt="Residential facade concept" /><figcaption><span>Concept</span><b>Residential · Faridabad · Exterior elevation</b></figcaption></figure></div></div></div></section>
-  </>}
+  {routeName === 'projects' && (() => {
+    const bySlug = (slug: string) => portfolio.find((project) => project.slug === slug)!;
+    const featured = bySlug('the-forever-resort');
+    const listOrder = [
+      featured,
+      bySlug('kalista-boutique'),
+      bySlug('private-residence-sector-2'),
+      bySlug('taj-apartments'),
+      bySlug('nkv-emerald-avenue'),
+      bySlug('residence-250-sector-3'),
+      bySlug('interior-concepts'),
+      bySlug('library-dehradun'),
+      bySlug('sas-diamond-tower'),
+      bySlug('residence-372-sector-2'),
+    ];
+    const filterDefs = [
+      ['all', 'All'],
+      ['residential', 'Residential'],
+      ['retail', 'Retail'],
+      ['hospitality', 'Hospitality'],
+      ['planning', 'Planning'],
+      ['interiors', 'Interiors'],
+    ] as const;
+    const drawingSlugs = new Set(['nkv-emerald-avenue', 'sas-diamond-tower', 'residence-372-sector-2']);
+
+    return <div class="projects-index">
+      <section class="projects-index-intro">
+        <div class="wrap projects-index-intro-inner">
+          <div>
+            <h1>Selected projects</h1>
+            <p>Completed work, design proposals, planning studies and professional experience. Each project clearly shows its status and scope.</p>
+          </div>
+          <div class="projects-index-actions">
+            <Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="standard" icon="whatsapp" surface="light" data-track="whatsapp" data-track-location="projects_hero">Book a site visit</Button>
+            <a class="projects-index-browse" href="#selected-work">Browse projects</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-index-work" id="selected-work" aria-labelledby="selected-work-title">
+        <div class="wrap">
+          <div class="projects-index-heading">
+            <h2 id="selected-work-title">Explore the work</h2>
+            <p class="projects-index-count" data-project-result-count aria-live="polite">{portfolio.length} projects</p>
+          </div>
+          <div class="projects-index-filters" role="group" aria-label="Filter projects">
+            {filterDefs.map(([key, label], index) => (
+              <button type="button" class:list={['projects-index-filter', { 'is-active': index === 0 }]} aria-pressed={index === 0 ? 'true' : 'false'} data-project-filter={key}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div class="projects-index-grid">
+            {listOrder.map((item, index) => (
+              <article class="projects-index-card" data-project-card data-categories={item.filters}>
+                <a class:list={['projects-index-card-media', { 'projects-index-card-media-plan': drawingSlugs.has(item.slug) }]} href={`/projects/${item.slug}`} aria-label={`View ${item.title}`}>
+                  <img src={`/assets/portfolio/${item.image}`} alt={item.alt} width={item.width} height={item.height} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+                </a>
+                <div class="projects-index-card-copy">
+                  <div class="projects-index-card-meta">
+                    <p>{projectMetaText(item)}</p>
+                    <span class="projects-index-card-status">{item.statusTag}</span>
+                  </div>
+                  <h3 class="projects-index-card-title"><a href={`/projects/${item.slug}`}>{item.title}</a></h3>
+                  <p class="projects-index-card-scope">{item.scope}</p>
+                  {item.area && <p class="projects-index-card-area"><span>Area</span>{item.area}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>;
+  })()}
   {routeName === 'contact' && <>
-    <section class="page-hero contact-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Contact</span></div><h1>Book a free<br /><em>site visit.</em></h1><p>Send your project type, location and size on WhatsApp, or call us on {company.phoneDisplay}.</p><Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="contact_hero">Book Free Site Visit</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/retail-store-classic.webp" alt="Commercial storefront concept" /><span>AESA Developers · Sector 75, Faridabad</span></div></section>
+    <section class="page-hero contact-hero"><div class="wrap page-hero-inner"><div class="section-mark"><span class="mark-dot"></span><span>Contact</span></div><h1>Book a free<br /><em>site visit.</em></h1><p>Send your project type, location and size on WhatsApp, or call us on {company.phoneDisplay}.</p><Button href={company.wa(company.siteVisitMessage)} target="_blank" rel="noopener noreferrer" variant="primary" size="hero" icon="whatsapp" magnetic={true} surface="dark" data-track="whatsapp" data-track-location="contact_hero">Book Free Site Visit</Button></div><div class="page-hero-visual"><img src="/assets/portfolio/kalista-completed-interior.webp" alt="Kalista Boutique completed interior" /><span>AESA Developers · Sector 75, Faridabad</span></div></section>
     <section class="contact-page"><div class="wrap contact-layout"><div class="contact-info" data-reveal><span class="eyebrow">Talk with AESA</span><h2>Let’s discuss<br />your project.</h2><p>Open daily, 10 am to 8 pm.</p><div class="contact-person"><span>Founder &amp; Designer</span><a href="tel:+917290060047" data-track="call" data-track-location="contact_info">Sujal Goyal · +91 72900 60047</a></div><div class="contact-person"><span>Site Engineer / Site Supervisor, Civil Engineer</span><a href="tel:+917290060047" data-track="call" data-track-location="contact_info">Vinay · +91 72900 60047</a></div><a class="contact-email" href="mailto:helloaesadevelopers@gmail.com">helloaesadevelopers@gmail.com ↗</a><div class="map-note"><span>Visit AESA</span><p>SCO 12A, Opposite The Resort<br />Sector 75, Faridabad<br />Haryana 121004</p><small>Faridabad &amp; Delhi NCR</small></div></div>
     <div class="form-panel glass" data-reveal><span class="eyebrow">Free site visit &amp; clear scope</span><h2>Tell us about<br />your space.</h2><p class="form-intro">Fill in your details below to prepare a WhatsApp message for your free site visit with clear scope and cost.</p><form id="project-form" novalidate>
       <div class="form-grid"><label>Full name <input name="name" autocomplete="name" required aria-describedby="name-help" /><small id="name-help">Required so we know who to address.</small></label><label>Phone number <input name="phone" autocomplete="tel" inputmode="tel" minlength="10" required aria-describedby="phone-help" /><small id="phone-help">Required so AESA can call or WhatsApp you.</small></label><label>Email (optional) <input name="email" type="email" autocomplete="email" /></label><label>Project location <input name="location" placeholder="Sector 75, Faridabad / Delhi NCR…" /></label><label>Project type <select name="service"><option value="">Choose project type</option><option>Construction &amp; Civil Work</option><option>Interior Design</option><option>Architecture &amp; Planning</option><option>Turnkey &amp; Renovation</option><option>Facade &amp; Exterior</option><option>Property Solutions</option><option>Other</option></select></label><label>Approximate size (optional) <input name="area" placeholder="e.g. 1500 sq ft / 250 sq yd" /></label><label>Budget range (optional) <select name="budget"><option value="">Prefer not to say</option><option>Under ₹5 lakh</option><option>₹5–15 lakh</option><option>₹15–30 lakh</option><option>₹30–60 lakh</option><option>₹60 lakh – ₹1 crore</option><option>Above ₹1 crore</option><option>Need guidance</option></select></label><label class="form-message">Brief description (optional) <textarea name="message" rows="4"></textarea></label></div>
@@ -165,107 +234,33 @@ const isLegal = routeName === 'privacy' || routeName === 'terms';
   else initContactForm();
 </script>}
 
-{routeName === 'projects' && <script define:vars={{ portfolio }}>
+{routeName === 'projects' && <script>
   const initProjectsPage = () => {
-    const filterGroup = document.querySelector('.project-filters');
+    const filterGroup = document.querySelector<HTMLElement>('.projects-index-filters');
     if (!filterGroup || filterGroup.dataset.bound === '1') return;
     filterGroup.dataset.bound = '1';
-    const filterPill = filterGroup.querySelector('.filter-pill');
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const areas = [...document.querySelectorAll('[data-portfolio-item]')];
-  const resultCount = document.querySelector('.portfolio-result-count');
+    const filters = [...filterGroup.querySelectorAll<HTMLButtonElement>('[data-project-filter]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-project-card]')];
+    const resultCount = document.querySelector<HTMLElement>('[data-project-result-count]');
 
-  const moveFilterPill = (activeBtn) => {
-    if (!filterGroup || !filterPill) return;
-    const btn = activeBtn || filters.find((b) => b.classList.contains('is-active')) || filters[0];
-    if (!btn) return;
-    filterPill.style.width = `${btn.offsetWidth}px`;
-    filterPill.style.height = `${btn.offsetHeight}px`;
-    filterPill.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
-    filterPill.style.opacity = '1';
+    filters.forEach((button) => button.addEventListener('click', () => {
+      filters.forEach((filter) => {
+        const active = filter === button;
+        filter.classList.toggle('is-active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+
+      const selected = button.dataset.projectFilter || 'all';
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const visible = selected === 'all' || Boolean(card.dataset.categories?.split(' ').includes(selected));
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (resultCount) resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+    }));
   };
-  moveFilterPill();
-  const handleFilterResize = () => moveFilterPill();
-  window.addEventListener('resize', handleFilterResize);
-  window.dispatchEvent(new CustomEvent('aesa:register-page-cleanup', {
-    detail: () => window.removeEventListener('resize', handleFilterResize),
-  }));
-
-  filters.forEach((button) => button.addEventListener('click', () => {
-    filters.forEach((item) => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
-    moveFilterPill(button);
-    const selected = button.dataset.filter;
-    areas.forEach((area, i) => {
-      const show = selected === 'all' || Boolean(area.dataset.categories?.split(' ').includes(selected || ''));
-      area.hidden = !show;
-      if (show) {
-        area.classList.remove('is-entering');
-        void area.offsetWidth;
-        area.style.setProperty('--stagger', String(i % 6));
-        area.classList.add('is-entering');
-      }
-    });
-    const visibleCount = areas.filter((area) => !area.hidden).length;
-    if (resultCount) resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}`;
-  }));
-
-  const dialog = document.querySelector('.portfolio-dialog');
-  const dialogImage = dialog?.querySelector('.dialog-image');
-  let activeIndex = 0;
-  let lastTrigger = null;
-  let touchStartX = 0;
-
-  const showProject = (index) => {
-    if (!dialog || !dialogImage) return;
-    activeIndex = (index + portfolio.length) % portfolio.length;
-    const project = portfolio[activeIndex];
-    dialogImage.src = `/assets/portfolio/${project.image}`;
-    dialogImage.alt = project.alt;
-    dialog.querySelector('.dialog-title').textContent = project.title;
-    dialog.querySelector('.dialog-description').textContent = `${project.description} Area: ${project.area}. Duration: ${project.duration}.`;
-    dialog.querySelector('.dialog-category').textContent = `${project.projectType} · ${project.location}`;
-    dialog.querySelector('.dialog-classification').textContent = project.status;
-    const detailLink = dialog.querySelector('.dialog-detail-link');
-    if (detailLink) detailLink.href = `/projects/${project.slug}`;
-  };
-
-  document.querySelectorAll('[data-portfolio-open]').forEach((button) => button.addEventListener('click', () => {
-    lastTrigger = button;
-    showProject(Number(button.dataset.index));
-    window.dispatchEvent(new CustomEvent('aesa:lenis-stop'));
-    dialog?.showModal();
-    dialog?.querySelector('.dialog-close')?.focus();
-  }));
-
-  dialog?.addEventListener('close', () => {
-    window.dispatchEvent(new CustomEvent('aesa:lenis-start'));
-    lastTrigger?.focus({ preventScroll: true });
-    lastTrigger = null;
-  });
-  dialog?.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
-  dialog?.querySelector('.dialog-prev')?.addEventListener('click', () => showProject(activeIndex - 1));
-  dialog?.querySelector('.dialog-next')?.addEventListener('click', () => showProject(activeIndex + 1));
-  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-
-  // Keyboard navigation (ArrowLeft / ArrowRight) and focus trap inside lightbox
-  dialog?.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); showProject(activeIndex - 1); return; }
-    if (event.key === 'ArrowRight') { event.preventDefault(); showProject(activeIndex + 1); return; }
-    if (event.key === 'Tab') {
-      const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
-      if (!focusable.length) return;
-      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1)?.focus(); }
-      else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0]?.focus(); }
-    }
-  });
-
-  // Touch swipe inside lightbox
-  dialog?.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0]?.clientX || 0; }, { passive: true });
-  dialog?.addEventListener('touchend', (event) => {
-    const dx = (event.changedTouches[0]?.clientX || 0) - touchStartX;
-    if (Math.abs(dx) >= 45) showProject(activeIndex + (dx < 0 ? 1 : -1));
-  }, { passive: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('astro:page-load', initProjectsPage, { once: true });
-  else initProjectsPage();
+  document.addEventListener('astro:page-load', initProjectsPage);
+  initProjectsPage();
 </script>}

@@ -1,14 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
-import { company, portfolio, type ProjectItem } from '../../data';
+import { company, portfolio, projectMetaText, type ProjectItem } from '../../data';
 
 export function getStaticPaths() {
   return portfolio.map((project, index) => ({
     params: { slug: project.slug },
     props: {
       project,
-      prevProject: portfolio[(index - 1 + portfolio.length) % portfolio.length],
       nextProject: portfolio[(index + 1) % portfolio.length],
     },
   }));
@@ -16,114 +15,246 @@ export function getStaticPaths() {
 
 interface Props {
   project: ProjectItem;
-  prevProject: ProjectItem;
   nextProject: ProjectItem;
 }
 
-const { project, prevProject, nextProject } = Astro.props;
-const siteVisitForProject = `Hi AESA, I would like to book a free site visit regarding ${project.title}. Project type, location and size: `;
+const { project, nextProject } = Astro.props;
+const similarMessage = `Hi AESA, I would like to discuss a similar ${project.projectType} project (${project.title}). Location and size: `;
+
+const stageOrder: Array<'Existing' | 'Drawings' | 'Design' | 'Site work' | 'Completed'> = [
+  'Existing',
+  'Drawings',
+  'Design',
+  'Site work',
+  'Completed',
+];
+const chapters = stageOrder
+  .map((stage) => ({
+    stage,
+    id: `stage-${stage.toLowerCase().replace(/\s+/g, '-')}`,
+    items: project.gallery.filter((item) => item.stage === stage),
+  }))
+  .filter((c) => c.items.length > 0);
 ---
 <Base
   current="projects"
-  title={`${project.title} | Projects — AESA Developers`}
-  description={`${project.title} (${project.status}) in ${project.location} — ${project.area}, ${project.duration}. ${project.scope}.`}
+  title={`${project.title} | Projects | AESA Developers`}
+  description={`${project.title} (${project.statusTag}) | ${projectMetaText(project)}. ${project.scope}.`}
 >
-  <section class="page-hero project-detail-hero">
-    <div class="wrap page-hero-inner">
-      <div class="section-mark">
-        <span class="mark-dot"></span>
-        <span>{project.status} · {project.projectType} · {project.location}</span>
+  <article class="project-detail">
+    <header class="project-detail-heading">
+      <div class="wrap">
+        <a class="project-back-link" href="/projects">All projects</a>
+        <p class="project-detail-meta"><span>{project.statusTag}</span><span>{projectMetaText(project)}</span></p>
+        <h1>{project.title}</h1>
+        <p class="project-detail-lead">{project.description}</p>
+        {project.credit && <p class="project-detail-credit">{project.credit}</p>}
+        {(project.area || project.projectScale) && (
+          <dl class="project-detail-facts">
+            {project.area && <div><dt>Area</dt><dd>{project.area}</dd></div>}
+            {project.projectScale && <div><dt>Project scale</dt><dd>{project.projectScale}</dd></div>}
+          </dl>
+        )}
       </div>
-      <h1>{project.title}</h1>
-      <p>{project.description}</p>
-      <div class="project-hero-actions">
-        <Button
-          href={company.wa(siteVisitForProject)}
-          target="_blank"
-          rel="noopener noreferrer"
-          variant="primary"
-          size="hero"
-          icon="whatsapp"
-          magnetic={true}
-          surface="dark"
-          data-track="whatsapp"
-          data-track-location={`project_${project.slug}`}
-        >
-          Book Free Site Visit
-        </Button>
-        <Button href="/projects" variant="secondary" size="hero" surface="dark">All Projects</Button>
-      </div>
-    </div>
-    <div class="page-hero-visual">
-      <img src={`/assets/portfolio/${project.image}`} alt={project.alt} width="1200" height="900" fetchpriority="high" />
-      <span>{project.status} · {project.location}</span>
-    </div>
-  </section>
+    </header>
 
-  <section class="project-specs-section">
-    <div class="wrap">
-      <div class="section-mark" data-reveal><span class="mark-dot"></span><span>Project Details</span></div>
-      <div class="project-specs-grid">
-        <article class="project-spec-card" data-reveal>
-          <span>Area</span>
-          <strong>{project.area}</strong>
-        </article>
-        <article class="project-spec-card" data-reveal>
-          <span>Execution Duration</span>
-          <strong>{project.duration}</strong>
-        </article>
-        <article class="project-spec-card" data-reveal>
-          <span>Location &amp; Status</span>
-          <strong>{project.location} · {project.status}</strong>
-        </article>
-        <article class="project-spec-card" data-reveal>
-          <span>Scope of Work</span>
-          <strong>{project.scope}</strong>
-        </article>
-      </div>
+    <figure class="project-detail-cover">
+      <img
+        src={`/assets/portfolio/${project.image}`}
+        alt={project.alt}
+        width={project.width}
+        height={project.height}
+        fetchpriority="high"
+        transition:name={`project-cover-${project.slug}`}
+      />
+    </figure>
 
-      <div class="project-materials-box" data-reveal>
-        <h2>Materials &amp; Finishes</h2>
-        <ul class="project-materials-list">
-          {project.materials.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-before-after">
-    <div class="wrap">
-      <div class="section-mark" data-reveal><span class="mark-dot"></span><span>Before &amp; After / Stage Comparison</span></div>
-      <h2 class="section-title" data-reveal>From plan &amp; site<br /><em>to finished space.</em></h2>
-      <div class="before-after-grid">
-        <figure class="before-after-card" data-reveal>
-          <div class="before-after-img">
-            <img src={`/assets/portfolio/${project.beforeImage}`} alt={`${project.title} — ${project.beforeLabel}`} width="1200" height="900" loading="lazy" />
-            <span class="status-badge glass">Before / Stage</span>
+    <section class="project-brief">
+      <div class="wrap project-brief-grid">
+        <div class="project-scope">
+          <h2>Scope</h2>
+          <p>{project.scope}</p>
+        </div>
+        {project.highlights.length > 0 && (
+          <div class="project-highlights">
+            <h2>Project details</h2>
+            <ul>
+              {project.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
           </div>
-          <figcaption>{project.beforeLabel}</figcaption>
-        </figure>
-        <figure class="before-after-card" data-reveal>
-          <div class="before-after-img">
-            <img src={`/assets/portfolio/${project.afterImage}`} alt={`${project.title} — ${project.afterLabel}`} width="1200" height="900" loading="lazy" />
-            <span class="status-badge glass status-completed">After / Result</span>
-          </div>
-          <figcaption>{project.afterLabel}</figcaption>
-        </figure>
+        )}
       </div>
+    </section>
 
-      <nav class="project-pager" aria-label="More projects">
-        <a class="project-pager-link" href={`/projects/${prevProject.slug}`}>
-          <span>← Previous project</span>
-          <strong>{prevProject.title}</strong>
-        </a>
-        <a class="project-pager-link project-pager-next" href={`/projects/${nextProject.slug}`}>
-          <span>Next project →</span>
-          <strong>{nextProject.title}</strong>
-        </a>
-      </nav>
+    <div class="project-gallery">
+      <div class="wrap">
+        {chapters.map((chapter) => (
+          <section class="project-gallery-chapter" id={chapter.id}>
+            <div class="project-gallery-heading">
+              <h2>{chapter.stage}</h2>
+            </div>
+            <div class="project-gallery-grid">
+              {chapter.items.map((photo) => {
+                const globalIdx = project.gallery.indexOf(photo);
+                return (
+                  <figure class:list={['project-gallery-item', `project-gallery-item-${photo.layout || 'two'}`]}>
+                    <button
+                      type="button"
+                      class="project-gallery-image"
+                      data-zoom-index={globalIdx}
+                      aria-label={`Open ${photo.label} full screen`}
+                    >
+                      <img
+                        src={`/assets/portfolio/${photo.src}`}
+                        alt={`${project.title}: ${photo.label}`}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                      />
+                    </button>
+                    <figcaption>{photo.label}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+
+        {project.hasBeforeAfter && (
+          <section class="project-before-after" aria-label="Before and proposed comparison">
+            <div class="project-gallery-heading">
+              <h2>Existing vs Proposed</h2>
+            </div>
+            <div class="mag-ba-slider" data-ba-slider>
+              <div class="mag-ba-layer mag-ba-after">
+                <img src={`/assets/portfolio/${project.afterImage}`} alt={`${project.title}: ${project.afterLabel}`} width="1055" height="553" loading="lazy" />
+              </div>
+              <div class="mag-ba-layer mag-ba-before" style="clip-path: inset(0 50% 0 0);">
+                <img src={`/assets/portfolio/${project.beforeImage}`} alt={`${project.title}: ${project.beforeLabel}`} width="515" height="553" loading="lazy" />
+              </div>
+              <div class="mag-ba-handle" style="left: 50%;" aria-hidden="true"><span>↔</span></div>
+              <input type="range" min="5" max="95" value="50" aria-label="Compare existing and proposed views" />
+            </div>
+            <div class="project-before-after-labels" aria-hidden="true"><span>Existing</span><span>Proposed</span></div>
+          </section>
+        )}
+      </div>
     </div>
-  </section>
+
+    <section class="project-next">
+      <div class="wrap project-next-grid">
+        <a href={`/projects/${nextProject.slug}`} class="project-next-card">
+          <div class="project-next-media">
+            <img src={`/assets/portfolio/${nextProject.image}`} alt={nextProject.alt} width={nextProject.width} height={nextProject.height} loading="lazy" />
+          </div>
+          <div class="project-next-copy">
+            <span>Next project</span>
+            <h2>{nextProject.title}</h2>
+            <p>{projectMetaText(nextProject)}</p>
+          </div>
+        </a>
+
+        <div class="project-similar-cta">
+          <h2>Planning something similar?</h2>
+          <p>Tell AESA about the space and what you have in mind.</p>
+          <Button
+            href={company.wa(similarMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            size="standard"
+            icon="whatsapp"
+            surface="light"
+            data-track="whatsapp"
+            data-track-location={`project_similar_${project.slug}`}
+          >
+            Discuss a similar project
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="portfolio-dialog project-zoom-dialog" data-lenis-prevent aria-label="Fullscreen project image">
+      <div class="mag-lightbox-bar">
+        <span class="mag-lightbox-stage"></span>
+        <div class="mag-lightbox-actions">
+          <button class="dialog-zoom-toggle glass" type="button" aria-label="Toggle zoom">Zoom</button>
+          <button class="dialog-close glass" type="button" aria-label="Close image">Close</button>
+        </div>
+      </div>
+      <button class="dialog-prev glass" type="button" aria-label="Previous image">Previous</button>
+      <figure class="mag-lightbox-figure">
+        <img class="dialog-image" alt="" />
+        <figcaption><h2 class="dialog-title"></h2></figcaption>
+      </figure>
+      <button class="dialog-next glass" type="button" aria-label="Next image">Next</button>
+    </dialog>
+  </article>
 </Base>
+
+<script define:vars={{ gallery: project.gallery, title: project.title }}>
+  document.addEventListener('astro:page-load', () => {
+    const ba = document.querySelector('[data-ba-slider]');
+    if (ba && ba.dataset.bound !== '1') {
+      ba.dataset.bound = '1';
+      const range = ba.querySelector('input[type="range"]');
+      const beforeLayer = ba.querySelector('.mag-ba-before');
+      const handle = ba.querySelector('.mag-ba-handle');
+      const update = (val) => {
+        if (beforeLayer) beforeLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+        if (handle) handle.style.left = `${val}%`;
+      };
+      range?.addEventListener('input', (e) => update(Number(e.target.value)));
+    }
+
+    const dialog = document.querySelector('.project-zoom-dialog');
+    if (!dialog || dialog.dataset.bound === '1') return;
+    dialog.dataset.bound = '1';
+    const img = dialog.querySelector('.dialog-image');
+    const zoomBtn = dialog.querySelector('.dialog-zoom-toggle');
+    let idx = 0;
+    let trigger = null;
+    let touchStartX = 0;
+
+    const show = (nextIdx) => {
+      if (!gallery?.length || !img) return;
+      idx = (nextIdx + gallery.length) % gallery.length;
+      const item = gallery[idx];
+      img.classList.remove('is-zoomed');
+      img.src = `/assets/portfolio/${item.src}`;
+      img.alt = `${title}: ${item.label}`;
+      dialog.querySelector('.mag-lightbox-stage').textContent = item.stage;
+      dialog.querySelector('.dialog-title').textContent = item.label;
+    };
+
+    document.querySelectorAll('[data-zoom-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        trigger = btn;
+        show(Number(btn.dataset.zoomIndex));
+        window.dispatchEvent(new CustomEvent('aesa:lenis-stop'));
+        dialog.showModal();
+        dialog.querySelector('.dialog-close')?.focus();
+      });
+    });
+
+    zoomBtn?.addEventListener('click', () => img?.classList.toggle('is-zoomed'));
+    dialog.addEventListener('close', () => {
+      img?.classList.remove('is-zoomed');
+      window.dispatchEvent(new CustomEvent('aesa:lenis-start'));
+      trigger?.focus();
+    });
+    dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.dialog-prev')?.addEventListener('click', () => show(idx - 1));
+    dialog.querySelector('.dialog-next')?.addEventListener('click', () => show(idx + 1));
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    });
+    dialog.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(dx) >= 45) show(idx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  });
+</script>

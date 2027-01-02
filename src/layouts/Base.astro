@@ -529,6 +529,173 @@ const socialImage = Astro.site ? new URL('/assets/hero-architecture-unsplash.web
           });
         }
 
+        const resultCount = document.querySelector<HTMLElement>('.portfolio-result-count');
+        const filterGroup = document.querySelector<HTMLElement>('.project-filters');
+        if (filterGroup && filterGroup.dataset.bound !== '1') {
+          filterGroup.dataset.bound = '1';
+          const filterPill = filterGroup.querySelector<HTMLElement>('.filter-pill');
+          const filters = [...filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+          const areas = [...document.querySelectorAll<HTMLElement>('[data-portfolio-item]')];
+
+          const moveFilterPill = (activeBtn?: HTMLButtonElement) => {
+            if (!filterPill) return;
+            const btn = activeBtn || filters.find((b) => b.classList.contains('is-active')) || filters[0];
+            if (!btn || !btn.offsetWidth) return;
+            filterPill.style.width = `${btn.offsetWidth}px`;
+            filterPill.style.height = `${btn.offsetHeight}px`;
+            filterPill.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
+            filterPill.style.opacity = '1';
+            filterGroup.classList.add('has-pill');
+          };
+
+          if (document.fonts?.ready) {
+            document.fonts.ready.then(() => moveFilterPill());
+          } else {
+            requestAnimationFrame(() => moveFilterPill());
+          }
+          window.addEventListener('resize', () => moveFilterPill());
+
+          filters.forEach((button) => button.addEventListener('click', () => {
+            filters.forEach((item) => {
+              const active = item === button;
+              item.classList.toggle('is-active', active);
+              item.setAttribute('aria-pressed', String(active));
+            });
+            moveFilterPill(button);
+            const selected = button.dataset.filter;
+            areas.forEach((area, i) => {
+              const show = selected === 'all' || Boolean(area.dataset.categories?.split(' ').includes(selected || ''));
+              area.hidden = !show;
+              if (show) {
+                area.classList.remove('is-entering');
+                void area.offsetWidth;
+                area.style.setProperty('--stagger', String(i % 6));
+                area.classList.add('is-entering');
+              }
+            });
+            const visibleCount = areas.filter((area) => !area.hidden).length;
+            if (resultCount) resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}`;
+          }));
+
+          const dataEl = document.getElementById('portfolio-json');
+          const portfolioData = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+          const dialog = document.querySelector<HTMLDialogElement>('.portfolio-dialog');
+          const dialogImage = dialog?.querySelector<HTMLImageElement>('.dialog-image');
+          let activeIndex = 0;
+          let lastTrigger: HTMLButtonElement | null = null;
+          let touchStartX = 0;
+
+          const showProject = (index: number) => {
+            if (!dialog || !dialogImage || !portfolioData.length) return;
+            activeIndex = (index + portfolioData.length) % portfolioData.length;
+            const project = portfolioData[activeIndex];
+            dialogImage.src = `/assets/portfolio/${project.image}`;
+            dialogImage.alt = project.alt;
+            dialog.querySelector('.dialog-title')!.textContent = project.title;
+            dialog.querySelector('.dialog-description')!.textContent = [
+              project.description,
+              project.area && `Area: ${project.area}`,
+              project.projectScale && `Project scale: ${project.projectScale}`,
+            ].filter(Boolean).join(' · ');
+            dialog.querySelector('.dialog-category')!.textContent = [project.projectType, project.location].filter(Boolean).join(' · ');
+            dialog.querySelector('.dialog-classification')!.textContent = project.status;
+            const detailLink = dialog.querySelector<HTMLAnchorElement>('.dialog-detail-link');
+            if (detailLink) detailLink.href = `/projects/${project.slug}`;
+          };
+
+          document.querySelectorAll<HTMLButtonElement>('[data-portfolio-open]').forEach((button) => button.addEventListener('click', () => {
+            lastTrigger = button;
+            showProject(Number(button.dataset.index));
+            lenis?.stop();
+            dialog?.showModal();
+            dialog?.querySelector<HTMLButtonElement>('.dialog-close')?.focus();
+          }));
+          dialog?.addEventListener('close', () => { lenis?.start(); lastTrigger?.focus(); lastTrigger = null; });
+          dialog?.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+          dialog?.querySelector('.dialog-prev')?.addEventListener('click', () => showProject(activeIndex - 1));
+          dialog?.querySelector('.dialog-next')?.addEventListener('click', () => showProject(activeIndex + 1));
+          dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+          dialog?.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') { event.preventDefault(); showProject(activeIndex - 1); return; }
+            if (event.key === 'ArrowRight') { event.preventDefault(); showProject(activeIndex + 1); return; }
+            if (event.key === 'Tab') {
+              const focusable = [...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+              if (!focusable.length) return;
+              if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1)?.focus(); }
+              else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0]?.focus(); }
+            }
+          });
+          dialog?.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0]?.clientX || 0; }, { passive: true });
+          dialog?.addEventListener('touchend', (event) => {
+            const dx = (event.changedTouches[0]?.clientX || 0) - touchStartX;
+            if (Math.abs(dx) >= 45) showProject(activeIndex + (dx < 0 ? 1 : -1));
+          }, { passive: true });
+        }
+
+        // Magazine Projects page: filter chips, Editorial/List view toggle, and cursor preview
+        const magControls = document.getElementById('projects-controls');
+        if (magControls && magControls.dataset.bound !== '1') {
+          magControls.dataset.bound = '1';
+          const filterBtns = [...magControls.querySelectorAll<HTMLButtonElement>('[data-mag-filter]')];
+          const viewBtns = [...magControls.querySelectorAll<HTMLButtonElement>('[data-view-mode]')];
+          const editorialView = document.getElementById('mag-editorial-view');
+          const listView = document.getElementById('mag-list-view');
+          const magItems = [...document.querySelectorAll<HTMLElement>('[data-mag-item]')];
+          const magRows = [...document.querySelectorAll<HTMLElement>('[data-mag-row]')];
+          const preview = document.getElementById('mag-cursor-preview');
+          const previewImg = preview?.querySelector<HTMLImageElement>('img');
+
+          filterBtns.forEach((btn) => btn.addEventListener('click', () => {
+            filterBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            const selected = btn.dataset.magFilter || 'all';
+            magItems.forEach((el) => {
+              el.hidden = selected !== 'all' && !el.dataset.categories?.split(' ').includes(selected);
+            });
+            document.querySelectorAll<HTMLElement>('[data-mag-group]').forEach((group) => {
+              const visibleChildren = [...group.querySelectorAll<HTMLElement>('[data-mag-item]')].filter((c) => !c.hidden).length;
+              group.hidden = visibleChildren === 0;
+              group.classList.toggle('is-single', visibleChildren === 1);
+            });
+            document.querySelectorAll<HTMLElement>('[data-mag-panel]').forEach((panel) => {
+              const visibleInPanel = [...panel.querySelectorAll<HTMLElement>('[data-mag-item]')].filter((c) => !c.hidden).length;
+              panel.hidden = visibleInPanel === 0;
+            });
+            magRows.forEach((row) => {
+              row.hidden = selected !== 'all' && !row.dataset.categories?.split(' ').includes(selected);
+            });
+          }));
+
+          viewBtns.forEach((btn) => btn.addEventListener('click', () => {
+            viewBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            const isList = btn.dataset.viewMode === 'list';
+            if (editorialView) editorialView.hidden = isList;
+            if (listView) listView.hidden = !isList;
+          }));
+
+          if (preview && previewImg && canHover() && !reduceMotion()) {
+            magRows.forEach((row) => {
+              row.addEventListener('pointerenter', () => {
+                if (row.dataset.preview) previewImg.src = row.dataset.preview;
+                preview.classList.add('is-visible');
+              });
+              row.addEventListener('pointermove', (e) => {
+                preview.style.transform = `translate3d(${e.clientX + 20}px, ${e.clientY - 60}px, 0)`;
+              });
+              row.addEventListener('pointerleave', () => {
+                preview.classList.remove('is-visible');
+              });
+            });
+          }
+        }
+
         // Cycle the homepage process cards automatically.
         const journeyList = document.querySelector<HTMLElement>('.journey-list');
         const journeySteps = [...document.querySelectorAll<HTMLElement>('[data-journey-step]')];
